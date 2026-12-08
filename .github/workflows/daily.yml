@@ -1,14 +1,16 @@
-name: daily
+name: rebuild
+# 说明：GitHub 的海外机器访问国内彩票站点会被拒（福彩 403、体彩 567），
+# 所以数据只能由国内出口抓。这里只做「用仓库里最新数据重建页面并部署」的兜底。
 on:
-  schedule:
-    - cron: "10 11 * * *"   # 19:10 Asia/Shanghai 出盘后
-    - cron: "45 13 * * *"   # 21:45 Asia/Shanghai 复盘后
   workflow_dispatch:
+    inputs:
+      note:
+        description: "备注"
+        required: false
+  schedule:
+    - cron: "20 15 * * *"   # 23:20 Asia/Shanghai 兜底重建一次
 permissions:
   contents: write
-concurrency:
-  group: daily-snapshot
-  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,24 +21,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: 安装依赖
-        run: pip install -r requirements.txt
-      - name: 抓数据并重建快照
-        working-directory: lottery3d
-        run: |
-          python3 auto_update.py
-          python3 core.py
-      - name: 生成页面
+      - run: pip install -r requirements.txt
+      - name: 用已有数据重建页面
         working-directory: lottery3d
         run: python3 build_static.py ../index.html
-      - name: 提交并推送
+      - name: 提交
         run: |
           git config user.name "l3dp-bot"
           git config user.email "510298681-dot@users.noreply.github.com"
-          git add index.html lottery3d/raw lottery3d/cache lottery3d/data
-          if git diff --cached --quiet; then
-            echo "无变化，跳过提交"
-          else
-            git commit -m "auto $(date '+%F %H:%M %Z')"
+          git add index.html
+          if git diff --cached --quiet; then echo "无变化"; else
+            git commit -m "rebuild $(date '+%F %H:%M')"
             git push
           fi
