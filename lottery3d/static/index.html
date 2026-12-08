@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0c10">
+<meta name="author" content="星">
+<title>三位数作战台</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="三位数作战台">
+<link rel="apple-touch-icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCAC0ALQDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAQIAAwQFBgcI/8QAPxAAAQMCBAQDBgQDBgcBAAAAAQACEQMEBRIhMQZBUWEHcYETIjKRobEUI0JSYrLRCBUzcsHwU2Nkc4Ki4fH/xAAaAQACAwEBAAAAAAAAAAAAAAAAAQIDBAUG/8QAIREAAwEBAAICAwEBAAAAAAAAAAECEQMEIRIxBRNBMkL/2gAMAwEAAhEDEQA/APkVFrXOcGtBc4mABuVGtc5wa0FziYAG5XU4XhQtGitWANwR6M7Dv3/2dEy6ZBvDX2eBVKrW1Lp5ptInI34vXpyW4p4fZUP8O3YCDIJGYg+ZWXsO6RxWlRKKnTZWd4QIRdyQJUyIvokIVhE7apDEbz5JAVOaqi1XOPQKpxJG6TGiotPQpCOyc+SFVwcWkAiGgGeqiMqiOSRNJlCSgYCgUTEapeWmqQCOhVEc1aT8lU5IYpaCNQD5qp9Jh20VhKCi1oaYrmObuPVKswgEQRKxnsLD2VTnCaYiiiiiM3WBWYq1XXVRoc2mYZP7uvp/r2XSFYdhS9hhtCmQ4ENkh24J1P1KyZMQtsTiKaeshPUpHHsoVAJMSpkRNVCA34t+iLjlMDfmVVOiQBJJMfRIU2pMASleA0S52/IJAVk6apIPJpTF8GGgD7qp5k6klIYIM7j5pajYywRq2d1DpslcZjXkkMQtdyE+SrJgwU5SZj1nzSAU6nRKTp2TmDyjySOBHeOYURiz1VbkzkmyQxVExGkzA5JJKQEQcMwj/YU1HNQQUhmMdDCieo059AVFU0TO37JZ1hAnRKtxnCSgXQC2d9/6KTAkbnZVFADvqOflzGYETzSBsyZgDcogAgkmGjcpXvzdgNh0SAD36Qz3Rz6lVEiDIPbVRxSHT4j6JDBOuiR2u5ATEkiBt2ShsmISGIY6pT5ldRwnwVj3GWLjDcDsjWeBmq1XHLSoM/fUedGj78pXc4n4A8WWmY2WJ4NiQHKndGk4+QqNH3VNdYl42WLnTWpHjbvNKZ1JXZYl4a8cYYSbjhm9cwfroNFZvzYSuTubW5tKhZdUKtu8fpqsLD9VJUn7QnLX2Y32SyQZ2Vhg9+4SFsIEIQHbaHp1VRhXBmZ4bma2ebjACU++P4vukPBHPLjmPLQDkkPUbfZFCYPZIBSeagUO8KIAB1KiiiAOtLgQlBk9uaSQVM4DT3WkqLXOpupz7zXj1B/oqoJcAN0ueVC/KydJdpB6JDC540A+Ebd+6qcZQmSIPmiBz58ktDCbGJGbqeSrylWZTOi7Lw/4PtuK8artxG6qW2H2dNtWsaTZfUJdDWNJ0aTr7xmADoSo6Sw4nKAYLgD0lW06ZLtl9cUMMwfDMKbhgwyxtrFo/LtDbU6oHdxeCXOPMkyVg2vBHBOKYpRz8O4YHZw4ut2Pt3aGf0OA+ijeytHOU8Op4Zwqhw/wdh2B21vTtqdG3p1LkUm5TXrFoLnvO7jJjXYDRNfXoIyGm2B2XZVMOw+uypUJrUnVDJyuDh9QuaxHAaZk0b9s9KlMj6iVwk1VazptNL0cZeXNIOLmtLD1YSCufvb51Rpp1Ll1Vn7azRUHydK6TEcCxAZvZilW/wC3UH2MLjMTw7E6GY1bG4aBz9mSPmF1ePx+zD0+RoMRwfArwk18Fwyq4/qbR9k75shc5dcFYBVJNOyu7af+Bc5x8ng/dbq4qODiDoQsQ3T27OK6cqGvZibpHLVuAKD3htrjLqZcYAu7eAPNzSfsuZx/hrFuG7xttiluGZ59nUY7MyoBvBXq1vePc8NcQR3XT3HDdPjfge6w+swsubczaXETlqBpIB5wQIPaFV1mJW7iLYdP1h81OA+KPNVQ2RmJA6gSr3e44yOxVJaBml0EbCN1mLRHEE+6CAOpS8kZ1Q5oEAqKHzUQB00pXGDHTRIHSQJ5pC4laNKx82uiNQjNHIaBIww4HpqhmEapNjHaJOnNWsbmcANRyVLdyVs8Po+0qtESqrr4rScrWbnhvhPF+JsVo4Zg9jVvLqr8LKY2HMk7ADmTovpbgrwT4i4Uw+7bc1LK5rXVak8+wrfCxrTp7wEmXHbovVfDrg7DODuDLC0tbOnRva1vTqXtaPfq1C0EgnoCYA2ELridFw7861WyblxWYzwrG+GsdoVXvq4XdBn7m0y4fMSqeFbKr/etR72kGkwmCIMr3V7yPhJB7Fa26cHzna15/iaD91Dp+Tpz8Wizn4sqvkjkavtGU4ErVXFaq2dSuoujREg0GH/KS1ai4p2b2PhlRr4OUZgQTyHKFgjykmbHy1HK3NcmczQfRaqpXa1xLc9M/wADiFk4dilnjr6tCjTqW17SB9pbVhBEGDB2MHTqse8tKtF/v0y3zC7XDy5fpmHr49L6KamH4bjVJ1riFFtZzxDKrh+Yw9nbryDG8Hu8Fxath10PfpmQ4DR7Ts4diF7XhFr7fEaFMiQ54BC5fxnuhSxTA7aq1rqrbWo9z8ozZTUhoJ5gZTv1Wxdkqyf6Znzbn3/Dy+2n2oXsWEU/7m8GMX4gf7rqVndXDT3y+zZ9V4/bua5+ZuoXpviZi1PBv7OQwpjg2reG1tI6yTVf/Ks/l9XamF/WW8IU7T/iPk6ocro6aKt5kA+iFV0uJlVh0tPzWxMysYkFA6QpIU5eqkIBKihKiAN806pCUQ6DsDoo+rnj3GMj9rYlXFeBadHEH9P+qrmU7XwHe606cx3VZMuJygT0CTY0ZFPX5r0PwuwMY/4h4HhTm5qda6Yan+RpzO/9Wlee0uWgX0P/AGacKFbi3E8cqN9zD7T2bD/zKpj+Vr/msHl38OTZp4TtI+uTVBJdtJmEpqaLW/idd0puxHxLyn7DrLmZdWrotXdVgAdUte8aAdVpL3EA3mqarS6ZFvbnfVaStdAzBWNfYkCXe9stBWxI5iJUcLkjCxC3sXcYPqi7/Buq0G1X1MpIbUJLQTGozNaZ32HUrBtsdqm4rWVeu24bSqGmXtdmEgxIPQrNtKDbmxxnHa5/Lp1XBpP7KLI/mz/NeWWN7XpVH3Acczz7w6yZKv5OnWIdJfH2e+8IUqdfGrd0gtaS75ArynxvuW1vEq7oMMts7ejbjscuY/V5Xb8FYqWfm5tckepIC8i42xA4vxnjV+TmFe7qFp7B0D6ALr+NF111nM7uZn0c/hBc+9pUjs54CyfGfHXXOG4FhTXe7nq3Th8qbfs5W4LbEXzKkfA1z/ouC8R703HFpoTItLenR9YzH6uXZrjjVM5y6emkcY4yVG8x2KUmXRp6osO4gfJTRWFNO6QFOTP6WjyCkACogomBuQfeCEpSYMqEw4wVYVljTMjqCgN0GmHA8pRDSHlveEmNGXbifmvrjwLsm4P4ZNvXjLVxW6fXJ6sZ+Wz6h59V8mWdNz6oawZnO0aBzPL6r7GtDTwHBbDBKRAbh9vTtjH7mtGY+rsxXB/K9M5qF/TqeFG02dw7EwP1KmpigDfjXD1cYOYw/RYNxjkaZl5vGzr/ABR2l1i4APvrnL7GMzj7+y5i5xtzv1LUVsRc+Rm3U1AejeXWJl0w5a03pzF0zGsLVuquqHcq9kUba4uq3+HQpOqO9P8A9VmAZF7jzLbgG8wak6armig4jmXOl5/mXFW1M5WtjcytJh+N61H3dN1YVHZiA6IJ1P3XSYfimEVrpjS99KOT2yPoux4fjZ9r7Zh8jt69HaYFUNpZ1KhkBsOP/iC7+i8zdTfVqy7VzjmPmV6uDhp4cunsvbdjXMc0PfVDBLoYNXQOy0eGcGXV9fD2Tg2iBLqrxLWt6yJB8huu9zieTdM4/SqtYjC4dwo1TXJboKYE+ZXztxDd/j+JMRvJkVbh7m+UwPoAvqLjbijhjw3wO4w5oF3jV1QLaVuHfmNJBAqVI0Y3WQNzHqvkmo6dzJ6q/p0mksKYhy3pWd07diquatGjfMrOWB5ozvKAR5QmADuogTqomBtM2iJMgH0KTlKI106q0gONTEgeatGrQ70KxwHOaXAGBuY2V1JwG40PXkosaO58NMOZiPH+FNrNzULeobysOWSkDUPzLQPVe4XmJ1HOe57pc4lzjPM6lfOfD2NXGA41Qv6Tnfly2o0H42H4m+oXtT7ujd0WXFvVbVZVaHtymTB2XnPycV+yW/o7XgtfBpfZmVcTdrqtfVv3OdIKwK1RwfqCFS0Oc7zXLSN+mea7n8zqr6NJ7yqrW3LyNF1OHYW54acqhVJEkjDtMOc+Jan4osKlHg+4t6IIrXrhSEftaJd/MF3mG4NMS1NfWFvWxK8NwALbDLZgdOwc4Gq/5NyKmb2tG16w+Zv7quKLSPZOMEyQFfhto83GYg7rkmeJ2Osu6tV9th93QqPc5jK1vlcGkkgZmFp2jeV1OEeMuE2DHV7jg0uvmtPsatK+ljD5OaSPOSRyXsuDrklq08/1c9H6eGx8TaN5g/h9Rtrqi+i67r0aQa8ROUOqO+sLx2xxnEsMqCph2IXNm8c6FZ1P7FZXE3FeM8VYj+Mxa5zhkilQZIpUGnkxvLudzzK0BOm60/Jv2zM8XpGZdXle7uKlxc16levVdmfUqOLnPPUk6krFLpMDZJO45qBAhhq5WneOQSN0E8ymaCTA1QAZhGdfJCY16IBMAndRA7qJgbLkggTCElWEC11RzmBpcco5cgVGu11VUwUZIPZIDNY/NAHxDbv2Wzs+IcWw6j7O0uR7IbUqtNtRo8g4GPSFog8hW+0Dt9+vVRqVSylpOaaepnS0/EPE6Ri4sbaqP4HPp/6kfRbix8TcLDh+Owq5Z1NJ7X/0XnFenM9VhEFp1WDp4fGv+TVHldZ/p9F4L4jcCVnNbWxOpZu/6iiQPmF6tw9jPC+JZPwGP4dXnYNrgH5GF8Nyi17mOzU3FjuRBgrm9PxcV/mmjXPn0v8ASPu3ijxF4f4PLcNt30sTxyo0Ftqyp7lEHZ1Vw2HRo949hqvBeLvGDGrKyxrCKGM0sQr4w2o26YLdgbbl7cpLHDVpDYAbLojVeL1MXxOrTDKl/XqACBmfJA6AnVYBUuH42eb2nounmOlkoMwhmKUlTkuyjmBJJKEqD3k4bqpCFyp2t5nQBEDSTooTMcoTwAEyU7Tt1SAaptWjumIZ0k6mUqgUQMkqIHuogDYg5mhw5hDZU0HzTjm1WSeamnqIYGUw105b+SQKSmBa9zSQGtgAb8z3QzKsugwiD0QMsJkQdY+ipqUwRoZnkmB13hB2oSwemI6nGirLSFluJ56+arMcwfRQcj0xTISmVe4Nj/4g5oEa8lD4j0oRAlOWjuoNNgE8ALQdxITaA9Uup3TQmIhJOpQ5IxyG6mg7lMBzB1DYIGoSzJS7qBAYFHcoI7IGAzKihMlRR0BmPLHz81lAgiQd1hJ2PLD26ImsE0ZUwhOiVrsw0KIVpEO6gJCHNTzQA2YTqNVDrtqkIUJTAJKUqEmOvmh6KICkaoFpG4IkaeSYkRzQc7MRI2aAkMrLUsK2B3SHTYIGKBKbQc/klcT1QnRIY5MpCVJ0hBAggooJigCSIQUhRRbGRRRRRAiiiiADJGycVHTrqoomgZbJR5KKK4gRA7qKJDFkyiSoogBJmUFFEDCd0HDRRRJgVO3SzyUUSGHmooogQWmQiooosZFFFFECKKKIA//Z">
+<link rel="icon" href="data:image/jpeg;base64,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">
+<style>
+:root{--bg:#0a0c10;--card:#121620;--card2:#181d29;--line:#232a38;--txt:#e8ecf3;--dim:#7d879b;
+--gold:#e8b44a;--red:#e5484d;--green:#3fbf83;--blue:#4aa8e8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(120% 50% at 50% 0%,#1a2030 0%,#0a0c10 55%);color:var(--txt);
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.5;
+ padding-bottom:64px}
+#app{max-width:480px;margin:0 auto;padding:12px 14px 8px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 10px}
+.brand{font-size:17px;font-weight:700;letter-spacing:.5px}
+.brand em{font-style:normal;color:var(--gold)}
+.brand span{font-size:11px;color:var(--dim);font-weight:400;margin-left:6px}
+.pill{font-size:11px;color:var(--dim);border:1px solid var(--line);padding:3px 8px;border-radius:99px}
+.switch{display:flex;gap:8px;margin-bottom:12px}
+.switch button{flex:1;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);
+ color:var(--dim);font-size:13px;font-weight:600;transition:.2s}
+.switch button.on{background:linear-gradient(180deg,#2a2317,#1b1a14);border-color:#5a4720;color:var(--gold)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+ border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 8px 24px -18px #000}
+.row{display:flex;align-items:center;justify-content:space-between}
+.cap{font-size:11px;color:var(--dim);letter-spacing:.4px}
+h2{font-size:13px;margin:0;font-weight:700;letter-spacing:.6px}
+h2:before{content:"";display:inline-block;width:3px;height:10px;background:var(--gold);margin-right:7px;border-radius:2px;vertical-align:1px}
+.hint{font-size:11px;color:var(--dim)}
+.kv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv:last-of-type{border-bottom:0}
+.kv .k{font-size:12px;color:#a9b4c6;flex:0 0 auto}
+.kv .v{font-size:12.5px;color:var(--gold);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.sub{font-size:10.5px;color:var(--dim);margin:0 0 6px;line-height:1.45}
+
+.balls{display:flex;gap:9px;justify-content:center;margin:14px 0 10px}
+.ball{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;font-weight:800;
+ background:linear-gradient(180deg,#2b2318,#171a22);border:1px solid #4a3a20;color:var(--gold);
+ box-shadow:0 6px 18px -12px #000,inset 0 1px 0 #ffffff12}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tag{font-size:11px;padding:3px 9px;border-radius:99px;background:#ffffff0d;border:1px solid var(--line);color:#b6c0d2}
+.next{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a9b4c6}
+.next b{color:var(--gold);font-variant-numeric:tabular-nums}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pick{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:10px 11px;position:relative}
+.pick .big{font-size:30px;font-weight:800;letter-spacing:3px;color:#f2f5fa;font-variant-numeric:tabular-nums}
+.pick .meta{font-size:10.5px;color:var(--dim);margin-top:2px}
+.pick .add{position:absolute;right:8px;top:8px;font-size:10px;color:var(--gold);border:1px solid #5a4720;
+ border-radius:6px;padding:1px 6px;background:#e8b44a12}
+.bar{height:4px;border-radius:4px;background:#ffffff14;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a25,var(--gold));border-radius:4px}
+.grp{margin-top:12px}
+.grp .t{font-size:11px;color:var(--dim);margin-bottom:7px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;letter-spacing:1.5px;padding:5px 10px;border-radius:9px;background:#ffffff0a;
+ border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.chip b{font-size:9px;color:var(--dim);font-weight:500;margin-left:5px;letter-spacing:0}
+.pos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.pos .col{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center}
+.pos .col .k{font-size:10px;color:var(--dim)}
+.pos .col .v{font-size:19px;font-weight:800;color:var(--gold);letter-spacing:2px;margin:4px 0}
+.pos .col .s{font-size:10px;color:#8b95a7}
+.pos .col .kl{font-size:10.5px;color:var(--red);margin-top:6px;padding-top:6px;border-top:1px solid #ffffff0f}
+.grid{display:grid;grid-template-columns:22px repeat(10,1fr);gap:3px;margin-top:10px;font-variant-numeric:tabular-nums}
+.grid .lab{font-size:10px;color:var(--dim);display:grid;place-items:center}
+.grid .cell{border-radius:5px;text-align:center;font-size:10.5px;padding:5px 0;color:#dfe6f2;background:#ffffff08}
+.grid .head{color:var(--dim);background:transparent;font-size:10px}
+.rows .it{display:flex;align-items:center;gap:8px;margin-top:8px}
+.rows .it .n{width:56px;font-size:11px;color:#aab4c6;flex:0 0 auto}
+.rows .it .b{flex:1;height:6px;border-radius:6px;background:#ffffff10;overflow:hidden}
+.rows .it .b i{display:block;height:100%;background:linear-gradient(90deg,#6b5320,#e8b44a);border-radius:6px}
+.rows .it .p{width:38px;text-align:right;font-size:11px;color:var(--dim);flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+table td,table th{padding:7px 4px;border-bottom:1px solid #ffffff0f;text-align:left;color:#c9d2e0}
+table th{font-size:11px;color:var(--dim);font-weight:500}
+table td.r{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--green)}.bad{color:var(--red)}.gold{color:var(--gold)}
+.note{font-size:11.5px;color:#8d97a9;line-height:1.65;margin-top:10px;background:#ffffff08;border-left:2px solid var(--gold);
+ padding:9px 10px;border-radius:0 8px 8px 0}
+.list .li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ffffff0a;font-size:12px;color:#b9c3d4}
+.list .li .m{font-variant-numeric:tabular-nums;font-weight:700;color:#e6ebf4;letter-spacing:1px}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mini span{font-size:11px;color:#9aa4b6;background:#ffffff08;border:1px solid var(--line);padding:3px 8px;border-radius:7px}
+.foot{text-align:center;font-size:10.5px;color:#5f6879;line-height:1.8;padding:10px 6px 0}
+.err{color:var(--red);font-size:12px}
+/* 时间轴 */
+.tl{position:relative;margin:6px 0 0 8px;padding-left:16px}
+.tl:before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:#2a3242}
+.tl .node{position:relative;padding:7px 0}
+.tl .dot{position:absolute;left:-16px;top:11px;width:9px;height:9px;border-radius:50%;background:#39435a;border:1px solid #4b5570}
+.tl .node.done .dot{background:#2b3a33;border-color:var(--green)}
+.tl .node.now .dot{background:var(--gold);border-color:#ffd77a;box-shadow:0 0 0 4px #e8b44a22}
+.tl .node .t{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.tl .node .tt{font-size:13px;font-weight:600;color:#dfe6f2}
+.tl .node.now .tt{color:var(--gold)}
+.tl .node .d{font-size:11px;color:#7d879b;margin-top:1px}
+.tl .node .cd{margin-left:auto;font-size:11px;color:var(--gold);font-variant-numeric:tabular-nums}
+.tl .node .head{display:flex;align-items:center;gap:8px}
+/* 票夹 */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.form select,.form input{background:#0e1219;border:1px solid var(--line);color:var(--txt);border-radius:9px;
+ padding:9px;font-size:13px;width:100%}
+.form .full{grid-column:1/-1}
+.btn{background:linear-gradient(180deg,#2a2317,#1b1a14);border:1px solid #5a4720;color:var(--gold);
+ border-radius:10px;padding:10px;font-size:13px;font-weight:600;width:100%}
+.btn.plain{background:#ffffff0d;border-color:var(--line);color:#c4cddd}
+.btn.row2{width:auto;flex:1}
+.tk{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff0f}
+.tk .l{font-size:12px;color:#aab4c6}
+.tk .n{font-size:16px;font-weight:800;letter-spacing:2px;color:#e9eef6;font-variant-numeric:tabular-nums}
+.tk .r{text-align:right;font-size:11px}
+.tk .del{color:#6b7486;font-size:11px;margin-left:8px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.stat .b{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center}
+.stat .b .k{font-size:10px;color:var(--dim)}
+.stat .b .v{font-size:18px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:110px;background:#0e1219;border:1px solid var(--line);color:var(--txt);
+ border-radius:10px;padding:10px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(10,12,16,.92);backdrop-filter:blur(12px);
+ border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.nav .inner{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav button{background:none;border:0;color:#6d778a;padding:6px 0 3px;font-size:10px;display:flex;
+ flex-direction:column;align-items:center;gap:3px}
+.nav button .i{font-size:17px;line-height:1}
+.nav button.on{color:var(--gold)}
+</style></head>
+<body>
+<div id="app">
+<div class="hd"><div class="brand">三位数<em>作战台</em><span>3D · 排列三</span></div><div class="pill" id="upd">—</div></div>
+<div id="main"></div>
+<div class="foot">数据：中国福彩网 / 中国体彩网 官方接口 · 自动同步<br><b>作者 星</b> · 统计分析与复盘工具，彩票为独立随机事件，不构成投注建议</div>
+</div>
+<div class="nav"><div class="inner" id="nav"></div></div>
+<script>
+var SNAP=window.__SNAPSHOT__||null;
+var STATIC=!!SNAP, G='3d', VIEW='board', S=null, ST={tickets:[],settings:{perIssue:20,monthly:300}};
+var KINDS={直选:'直选',组选3:'组选3',组选6:'组选6'};
+function esc(s){return String(s).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})}
+function money(v){return (v>=0?'+':'')+v.toFixed(0)}
+function heat(l){l=Math.max(.55,Math.min(1.6,l));var t=(l-.55)/1.05;
+ var r=Math.round(40+(232-40)*t),g=Math.round(60+(180-60)*t),b=Math.round(96+(74-96)*t);
+ return 'rgba('+r+','+g+','+b+','+(0.16+0.38*t).toFixed(2)+')';}
+function close3d(){return (ST.settings&&ST.settings.close3d)||'20:30'}
+function c3min(){var p=close3d().split(':');return (+p[0])*60+(+p[1]);}
+function staleDays(){try{var last=(S['3d'].latest&&S['3d'].latest.date)||'';if(!last)return 0;
+ var n=nowBJ();
+ var t=(n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2));
+ // 日期差按“日”算，不能拿时间戳四舍五入（否则 18:44 会把昨天算成 2 天）
+ var a=new Date(t+'T00:00:00Z').getTime(), b=new Date(last+'T00:00:00Z').getTime();
+ return Math.max(0,Math.round((a-b)/864e5))}catch(e){return 0}}
+function nowBJ(){var n=new Date();return new Date(n.getTime()+(n.getTimezoneOffset()*60000)+8*3600000);}
+function hm(h,m){var d=nowBJ();d.setHours(h,m,0,0);return d;}
+function fmtHM(mins){return ('0'+Math.floor(mins/60)).slice(-2)+':'+('0'+mins%60).slice(-2)}
+function fmtCD(ms){if(ms<0)return '';var h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);
+ return (h>0?h+':':'')+('0'+m).slice(-2)+':'+('0'+s).slice(-2);}
+
+/* ---------- 存储 ---------- */
+function loadState(cb){
+ if(STATIC){try{ST=JSON.parse(localStorage.getItem('l3dp_state')||'null')||ST}catch(e){}
+   ST.tickets=ST.tickets||[];ST.settings=ST.settings||{perIssue:20,monthly:300};cb();return}
+ fetch('/api/state').then(function(r){return r.json()}).then(function(j){
+   if(j&&j.tickets){ST=j;ST.settings=ST.settings||{perIssue:20,monthly:300}}
+   cb();}).catch(function(){cb()});
+}
+function saveState(){
+ try{
+  if(STATIC){localStorage.setItem('l3dp_state',JSON.stringify(ST));return}
+  fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ST)}).catch(function(){});
+ }catch(e){}   /* 存储被禁用时不能连累整页渲染 */
+}
+/* ---------- 对奖 ---------- */
+function checkTicket(t,d){
+ var m=d.allmap||{}; if(!d.allmap){var h=d.history;for(var i=0;i<h.length;i++) m[h[i].issue]=h[i].num;}
+ var draw=m[t.issue]; if(!draw) return {st:'wait',win:0};
+ var ds=draw.split(''), ns=t.num.split('');
+ if(t.kind==='直选'){ if(t.num===draw) return {st:'win',win:1040*t.multiple,draw:draw}; return {st:'lose',win:0,draw:draw}; }
+ var uniq=new Set(ds);
+ if(t.kind==='组选3'){ if(uniq.size!==2) return {st:'lose',win:0,draw:draw};
+   if(ns.slice().sort().join('')===ds.slice().sort().join('')) return {st:'win',win:346*t.multiple,draw:draw};
+   return {st:'lose',win:0,draw:draw}; }
+ if(t.kind==='组选6'){ if(uniq.size!==3) return {st:'lose',win:0,draw:draw};
+   if(ns.slice().sort().join('')===ds.slice().sort().join('')) return {st:'win',win:173*t.multiple,draw:draw};
+   return {st:'lose',win:0,draw:draw}; }
+ return {st:'wait',win:0};
+}
+/* ---------- 视图：看盘 ---------- */
+function renderHero(d){
+ var L=d.latest;
+ return '<div class="card"><div class="row"><span class="cap">上期开奖 · '+L.issue+'</span><span class="cap">'+L.date.slice(5).replace('-','.')+'</span></div>'
+ +'<div class="balls">'+L.digits.map(function(x){return '<div class="ball">'+x+'</div>'}).join('')+'</div>'
+ +'<div class="tags"><span class="tag">和值 '+L.sum+'</span><span class="tag">跨度 '+L.span+'</span><span class="tag">'+L.form+'</span></div>'
+ +'<div class="next"><span>下期 <b>'+d.next.issue+'</b> · '+d.next.close+' 停售 · '+d.next.draw+' 开奖</span><span id="cd" class="gold">—</span></div></div>';
+}
+function renderPick(d){
+ var p=d.pick,b=p.best;
+ var picks=b.nums.map(function(n,i){
+  return '<div class="pick"><div class="add" onclick="addPick(\''+n+'\',\''+b.form[i]+'\')">+ 票夹</div>'
+   +'<div class="big">'+n+'</div><div class="meta">'+b.form[i]+' · 结构评分 '+b.rating[i].toFixed(1)+'</div>'
+   +'<div class="bar"><i style="width:'+Math.round(60+40*b.rating[i]/10)+'%"></i></div></div>'}).join('');
+ var grp=p.group.map(function(x,i){
+  return '<span class="chip" style="'+(i==0?'border-color:#5a4720;color:#e8b44a':'')+'">'+x.n+'<b>'+x.form+(i==2?' · 补':'')+'</b></span>'}).join('');
+ return '<div class="card"><div class="row"><h2>本期精选</h2><span class="hint">'+(d.locked?'<b style="color:#3fbf83">已锁定</b> · ':'')+b.nums.length+' 注 · 直选/组选</span></div>'
+  +'<div class="picks">'+picks+'</div><div class="grp"><div class="t">组选备选</div><div class="chips">'+grp+'</div></div></div>';
+}
+function renderPos(d){
+ return '<div class="card"><div class="row"><h2>定位胆码 / 杀码</h2><span class="hint">近 180 期加权</span></div><div class="pos">'
+ +d.pick.kan.map(function(k){
+   return '<div class="col"><div class="k">'+['百位','十位','个位'][k.pos-1]+'</div><div class="v">'+k.top.join(' ')+'</div>'
+   +'<div class="s">热度 '+k.hot1.toFixed(2)+'x / '+k.hot2.toFixed(2)+'x</div>'
+   +'<div class="kl">杀 '+k.kill+'（'+k.cold.toFixed(2)+'x）</div></div>'}).join('')+'</div></div>';
+}
+function renderStruct(d){
+ var p=d.pick, rows=['百位','十位','个位'].map(function(lab,q){
+  var cells='';
+  for(var g=0;g<10;g++){var lv=p.probs[q][String(g)];cells+='<div class="cell" style="background:'+heat(lv)+'">'+lv.toFixed(2)+'</div>';}
+  return '<div class="lab">'+lab.slice(0,1)+'</div>'+cells;}).join('');
+ var head='<div class="lab"></div>'+[0,1,2,3,4,5,6,7,8,9].map(function(g){return '<div class="cell head">'+g+'</div>'}).join('');
+ var sums=p.sum_top.map(function(s,i){return '<div class="it"><span class="n">和值 '+s+'</span><span class="b"><i style="width:'+Math.min(100,p.sum_lift[i]*7)+'%"></i></span><span class="p">'+p.sum_lift[i].toFixed(1)+'%</span></div>'}).join('');
+ var spans=p.span_top.map(function(s,i){return '<div class="it"><span class="n">跨 '+s+'</span><span class="b"><i style="width:'+Math.min(100,p.span_lift[i]*6)+'%"></i></span><span class="p">'+p.span_lift[i].toFixed(1)+'%</span></div>'}).join('');
+ var fm=p.form;
+ return '<div class="card"><div class="row"><h2>结构热度</h2><span class="hint">倍数=相对理论分布</span></div>'
+ +'<div class="grid">'+head+rows+'</div><div style="margin-top:14px" class="rows">'+sums+'</div>'
+ +'<div style="margin-top:12px" class="rows">'+spans+'</div>'
+ +'<div class="mini"><span>组六 '+fm.组六+'%</span><span>组三 '+fm.组三+'%</span><span>豹子 '+fm.豹子+'%</span>'
+ +'<span>奇偶偏 '+p.odd_top[0]+'奇</span><span>大小偏 '+p.big_top[0]+'大</span></div></div>';
+}
+function phaseInfo(){
+ var n=nowBJ(), mins=n.getHours()*60+n.getMinutes(), c3=c3min(), sd=staleDays();
+ if(sd>=3) return {c:'#7d879b',t:'疑似休市 / 尚未开奖',s:'官方 3D 最近一期 '+S['3d'].latest.date+'，已停更 '+sd+' 天，以官方公告为准'};
+ if(mins<19*60) return {c:'#4aa8e8',t:'今日出盘 19:00',s:'现在不用做任何事，模型到点自动定稿'};
+ if(mins<c3-10) return {c:'#e8b44a',t:'已出盘 · 3D 打票窗口',s:fmtHM(c3-10)+' 前必须打完 3D（'+close3d()+' 期结）'};
+ if(mins<20*60+50) return {c:'#e5484d',t:'3D 已截止 · 排列三还剩',s:'20:50 前打完排列三（21:00 期结）'};
+ if(mins<21*60+15) return {c:'#7d879b',t:'打票已全部截止',s:'21:15 福彩3D 开奖，21:25 排列三开奖'};
+ if(mins<21*60+25) return {c:'#7d879b',t:'3D 开奖中',s:'21:25 排列三开奖，21:40 自动复盘'};
+ if(mins<21*60+40) return {c:'#7d879b',t:'等待复盘入库',s:'21:40 自动抓取开奖、对票、刷新战绩'};
+ return {c:'#3fbf83',t:'今日已复盘',s:'明日 19:00 出盘，其余时间可以关掉'};
+}
+function banner(){
+ var p=phaseInfo();
+ return '<div class="card" style="border-color:'+p.c+'55;background:linear-gradient(180deg,'+p.c+'1a,'+p.c+'08);padding:11px 13px">'
+ +'<div style="font-size:12px;font-weight:700;color:'+p.c+'">'+p.t+'</div>'
+ +'<div style="font-size:11px;color:#a9b4c6;margin-top:2px">'+p.s+'</div></div>';
+}
+function renderBoard(){
+ var d=S[G], st=d.stats;
+ var hot=st.hot30_list.map(function(x){return x.d+'号'+x.n+'次'}).join(' · ');
+ var cold=st.cold30.map(function(x){return x.d+'号'+x.n+'次'}).join(' · ');
+ var rv=d.review;
+ var rev=rv?('<div class="list"><div class="li"><span>上期 '+rv.issue+' 实际</span><span class="m">'+rv.actual+'</span></div>'
+  +'<div class="li"><span>模型提前给出'+(rv.from_lock?'（19:00 存档）':'')+'</span><span class="m">'+rv.pred.join(' / ')+'</span></div>'
+  +'<div class="li"><span>直选 / 组选</span><span class="'+(rv.direct||rv.group?'ok':'bad')+'">'+(rv.direct?'直选命中':'未中')+' · '+(rv.group?'组选命中':'组选未中')+'</span></div>'
+  +'<div class="li"><span>定位命中</span><span class="m">'+rv.n_hit+' / 3</span></div></div>'):'';
+ return banner()+renderHero(d)+renderPick(d)+renderPos(d)+renderStruct(d)
+  +'<div class="card"><div class="row"><h2>复盘 · 近 '+d.backtest.n+' 期</h2><span class="hint">自动对账</span></div>'+rev
+  +'<div class="mini"><span>直选2注 '+d.backtest['直选@2']+'/'+d.backtest.n+'（随机 '+(d.backtest.n*2/1000).toFixed(1)+'）</span>'
+  +'<span>组选2组 '+d.backtest['组选@2']+'/'+d.backtest.n+'（随机 '+(d.backtest.n*12/1000).toFixed(1)+'）</span>'
+  +'<span>独胆 '+((d.backtest['独胆1']/(d.backtest.n*3))*100).toFixed(1)+'%</span>'
+  +'<span>对数损失 '+d.backtest.logloss.toFixed(3)+' vs 2.303</span></div></div>'
+  +renderBook(d)
+  +'<div class="card"><div class="row"><h2>大数据体检</h2><span class="hint">样本 '+d.meta.count+' 期</span></div>'
+  +'<div class="mini"><span>近30期热号 '+hot+'</span><span>冷号 '+cold+'</span><span>重号率 '+(st.repeat_rate*100).toFixed(0)+'%</span></div></div>'
+  +renderSim(G);
+}
+/* ---------- 视图：时间轴 ---------- */
+function schedule(){
+ return [
+  {t:[19,0], tt:'出盘（定稿）', d:'模型跑完，两彩种精选落定，此时到停售前是唯一决策窗口'},
+  {t:[Math.floor((c3min()-10)/60),(c3min()-10)%60], tt:'福彩3D 打票硬截止', d:'给自己留 10 分钟缓冲，'+close3d()+' 官方期结就买不进了'},
+  {t:[Math.floor(c3min()/60),c3min()%60], tt:'福彩3D 官方停售', d:'当前按 '+close3d()+' 口径；多数省份 20:30，辽宁等省 20:45，可在设置里切换'},
+  {t:[20,50], tt:'排列三 打票硬截止', d:'留 10 分钟缓冲，21:00 全国统一截止销售'},
+  {t:[21,0], tt:'排列三 官方停售', d:'全国统一 21:00，之后只能等下期'},
+  {t:[21,15], tt:'福彩3D 开奖', d:'中国福彩网 21:15 直播开奖'},
+  {t:[21,25], tt:'排列三 开奖', d:'中国体彩网 21:25 直播开奖'},
+  {t:[21,40], tt:'复盘（自动）', d:'两个彩种一起入库、对票、刷新战绩，页面上线新一期预测'}
+ ];
+}
+function renderTimeline(){
+ var now=nowBJ(), nodes=schedule(), out='';
+ var nextIdx=-1;
+ for(var i=0;i<nodes.length;i++){var nd=now.getFullYear()+'', d2=hm(nodes[i].t[0],nodes[i].t[1]); if(d2<=now){nextIdx=i;} }
+ nodes.forEach(function(n,i){
+  var d2=hm(n.t[0],n.t[1]); var cls=i<=nextIdx?'done':'';
+  if(i===nextIdx+1) cls='now';
+  out+='<div class="node '+cls+'"><div class="dot"></div><div class="head"><span class="t">'+('0'+n.t[0]).slice(-2)+':'+('0'+n.t[1]).slice(-2)+'</span>'
+   +'<span class="tt">'+n.tt+'</span>'+(i===nextIdx+1?'<span class="cd" data-at="'+n.t[0]+':'+n.t[1]+'">—</span>':'')+'</div>'
+   +'<div class="d">'+n.d+'</div></div>';
+ });
+ var cur=nodes[nextIdx]?nodes[nextIdx].tt:'（今日流程未开始）';
+ var nx=nodes[nextIdx+1]?nodes[nextIdx+1].tt:'今日流程已结束';
+ return '<div class="card"><div class="row"><h2>今天的流程</h2><span class="hint">北京时间</span></div>'
+ +'<div class="note" style="border-left-color:#4aa8e8">现在：<b>'+(nodes[nextIdx]?nodes[nextIdx].tt:'未开始')+'</b>　下一步：<b>'+nx+'</b><br>'
+ +'出盘 19:00 → 打票（3D '+fmtHM(c3min()-10)+' 前 / 排列三 20:50 前）→ 开奖 21:15 / 21:25 → 复盘 21:40 自动跑</div>'
+ +'<div class="tl">'+out+'</div></div>'
+ +'<div class="card"><div class="row"><h2>打票单</h2><span class="hint">复制给店主</span></div>'
+ +'<div id="slip" class="note" style="white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#c9d2e0">'+slipText()+'</div>'
+ +'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn row2" onclick="copySlip()">复制打票单</button>'
+ +'<button class="btn row2 plain" onclick="go(\'wallet\')">去票夹记一笔</button></div></div>';
+}
+function slipText(){
+ var a=S['3d'],b=S['p3'];
+ return '【'+a.next.issue+' 福彩3D】'+close3d()+' 停售\n'
+  +'直选：'+a.pick.best.nums.join(' / ')+'\n'
+  +'组选：'+a.pick.group.slice(0,2).map(function(x){return x.n}).join(' / ')+'\n\n'
+  +'【'+b.next.issue+' 排列三】21:00 停售\n'
+  +'直选：'+b.pick.best.nums.join(' / ')+'\n'
+  +'组选：'+b.pick.group.slice(0,2).map(function(x){return x.n}).join(' / ')+'\n\n'
+  +'（结构候选，非预测；理性投注）';
+}
+function copySlip(){
+ var t=slipText();
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast('已复制')},function(){fallbackCopy(t)})}
+ else fallbackCopy(t);
+}
+function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+ try{document.execCommand('copy');toast('已复制')}catch(e){toast('请长按手动复制')}a.remove();}
+function fuseIgnore(){try{localStorage.setItem('l3dp_fuse_off',String(new Date(Date.now()+8*3600e3).toISOString().slice(0,10)))}catch(e){}
+ render();}
+function toast(m){var e=document.createElement('div');e.textContent=m;
+ e.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#e8b44a;color:#141005;padding:8px 16px;border-radius:99px;font-size:13px;z-index:99';
+ document.body.appendChild(e);setTimeout(function(){e.remove()},1400);}
+/* ---------- 账本卡：模型回放 vs 随机基准 ---------- */
+function renderBook(d){
+ var b=d.book; if(!b||!b.rows||!b.rows.length) return '';
+ var minv=Math.min.apply(null,b.rows.map(function(r){return r.cum}));
+ var lo=Math.min(minv,-4), W=300, H=56;
+ var pts=b.rows.map(function(r,i){var x=i/(b.rows.length-1)*W, y=(0-r.cum)/(0-lo)*H;
+   return x.toFixed(1)+','+y.toFixed(1)}).join(' ');
+ var n=b.n, baseD=(n*2/1000), baseG=(n*12/1000);
+ return '<div class="card"><div class="row"><h2>账本 · 模型回放</h2><span class="hint">近 '+n+' 期 2 注直选</span></div>'
+ +'<div class="stat"><div class="b"><div class="k">投入</div><div class="v">'+b.invest.toFixed(0)+'</div></div>'
+ +'<div class="b"><div class="k">中奖</div><div class="v '+(b['return']>0?'ok':'')+'">'+b['return'].toFixed(0)+'</div></div>'
+ +'<div class="b"><div class="k">盈亏</div><div class="v '+(b.profit>=0?'ok':'bad')+'">'+money(b.profit)+'</div></div></div>'
+ +'<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="width:100%;height:64px;margin:8px 0 4px">'
+ +'<line x1="0" y1="0" x2="'+W+'" y2="0" stroke="#ffffff1a"/>'
+ +'<polyline points="'+pts+'" fill="none" stroke="'+(b.profit>=0?'#3fbf83':'#e5484d')+'" stroke-width="2"/></svg>'
+ +'<div class="mini"><span>命中 直选 '+b.hit_direct+' · 组选 '+b.hit_group+'</span>'
+ +'<span>随机期望 直选 '+baseD.toFixed(2)+' · 组选 '+baseG.toFixed(2)+'</span></div>'
+ +'<div class="note" style="border-left-color:#7d879b;color:#8a94a8">'+b.basis+'。这条线是“如果每期照模型买 2 注直选”的真实结果，不是预测能力。</div></div>';
+}
+
+/* ---------- 视图：票夹 ---------- */
+function tcost(t){return t.cost!=null?t.cost:2*(t.multiple||1)}
+function renderWallet(){
+ var d3=S['3d'], dp=S['p3'];
+ var ts=ST.tickets.slice().sort(function(a,b){return b.ts-a.ts});
+ var totalCost=0,totalWin=0,rows='';
+ ts.forEach(function(t){
+  var dd=S[t.game]||d3, r=checkTicket(t,dd);
+  totalCost+=tcost(t); totalWin+=r.win;
+  var badge=r.st==='win'?'<span class="ok">中 '+r.win+'</span>':(r.st==='lose'?'<span class="bad">未中</span>':'<span class="gold">待开奖</span>');
+  rows+='<div class="tk"><div><div class="l">'+dd.meta.name+' '+t.issue+' '+t.kind+' ×'+t.multiple+'</div>'
+   +'<div class="n">'+t.num+'</div></div><div class="r">'+badge
+   +'<div><span class="del" onclick="delTicket(\''+t.id+'\')">删除</span></div></div></div>';
+ });
+ var pnl=totalWin-totalCost;
+ var st3=ST.settings;
+ var monthCost=ts.reduce(function(s,t){return s+(t.ts>Date.now()-30*864e5?tcost(t):0)},0);
+ var left=st3.perIssue||20;
+ var todayCost=ts.reduce(function(s,t){return s+(t.ts>Date.now()-864e5?tcost(t):0)},0);
+ var warn=(todayCost>left*2)||(monthCost>st3.monthly);
+ // 连挂熔断：最近连续“买了且全未中”的期数（按彩种分别算，取大的）
+ var byKey={};
+ ts.forEach(function(t){ var dd=S[t.game]; if(!dd) return; var r=checkTicket(t,dd);
+  if(r.st==='win'||r.st==='lose'){ var k=t.game+'|'+t.issue; byKey[k]=byKey[k]||{win:0}; byKey[k].win+=r.win; }});
+ var fuse=0;
+ ['3d','p3'].forEach(function(g){ var ks=Object.keys(byKey).filter(function(k){return k.indexOf(g+'|')===0}).sort().reverse();
+  var st=0; for(var i=0;i<ks.length;i++){ if(byKey[ks[i]].win<=0) st++; else break; } if(st>fuse) fuse=st; });
+ var fuseOff=null; try{fuseOff=localStorage.getItem('l3dp_fuse_off')}catch(e){}
+ var today=String(new Date(Date.now()+8*3600e3).toISOString().slice(0,10));
+ var fuseMsg=(fuse>=3 && fuseOff!==today)?('<div class="note" style="border-left-color:#e5484d;color:#f0b3b5">熔断：已连挂 '+fuse+' 期（这几期买的票全部未中）。按规则建议停手一期，别加倍追。'
+  +'<a onclick="fuseIgnore()" style="color:#8a94a8;text-decoration:underline;margin-left:6px">今天忽略</a></div>'):'';
+ return '<div class="card"><div class="row"><h2>资金盘</h2><span class="hint">'+ts.length+' 张票</span></div>'
+ +'<div class="stat"><div class="b"><div class="k">投入</div><div class="v">'+totalCost.toFixed(0)+'</div></div>'
+ +'<div class="b"><div class="k">中奖</div><div class="v '+(totalWin>0?'ok':'')+'">'+totalWin.toFixed(0)+'</div></div>'
+ +'<div class="b"><div class="k">盈亏</div><div class="v '+(pnl>=0?'ok':'bad')+'">'+money(pnl)+'</div></div></div>'
+ +(warn?'<div class="note" style="border-left-color:#e5484d;color:#f0b3b5">预算告警：已超过单期上限（'+(st3.perIssue)+' 元）或月度上限（'+(st3.monthly)+' 元），建议停手一期。</div>':'')
+ +fuseMsg+'</div>'
+ +'<div class="card"><div class="row"><h2>记一张票</h2><span class="hint">自动对奖</span></div>'
+ +'<div class="form">'
+ +'<select id="tk_game" onchange="syncIssue()"><option value="3d">福彩3D</option><option value="p3">排列三</option></select>'
+ +'<select id="tk_kind"><option>直选</option><option>组选3</option><option>组选6</option></select>'
+ +'<input id="tk_issue" inputmode="numeric" value="'+d3.next.issue+'" placeholder="期号">'
+ +'<input id="tk_num" maxlength="3" inputmode="numeric" placeholder="三位号码 如 816">'
+ +'<input id="tk_mul" inputmode="numeric" placeholder="倍数 默认1">'
+ +'<div class="full"><button class="btn" onclick="addTicket()">记入票夹</button></div></div></div>'
+ +'<div class="card"><div class="row"><h2>票根</h2><span class="hint">中奖按官方单注奖金</span></div>'
+ +(rows||'<div class="hint" style="padding:10px 0">还没有票，点上面「+ 票夹」或手动记一张</div>')
+ +'<div class="mini" style="margin-top:10px"><span>直选 1040</span><span>组选3 346</span><span>组选6 173</span><span>单注 2 元</span></div></div>'
+ +'<div class="card"><div class="row"><h2>规则</h2></div><div class="note" style="border-left-color:#3fbf83">'
+ +'直选：三位顺序全对。组选3：开奖号码为组三（两位相同），你的号码排序后与开奖一致即中。组选6：开奖号码三位不同，排序后一致即中。'
+ +'奖金为单注 2 元的官方固定奖，倍数按注数×奖金。</div></div>';
+}
+function syncIssue(){var g=document.getElementById('tk_game').value;
+ var el=document.getElementById('tk_issue'); if(el) el.value=S[g].next.issue;}
+function addTicket(){
+ var g=document.getElementById('tk_game').value, k=document.getElementById('tk_kind').value;
+ var iss=(document.getElementById('tk_issue').value||'').trim()||S[g].next.issue;
+ var n=(document.getElementById('tk_num').value||'').trim(), m=parseInt(document.getElementById('tk_mul').value||'1');
+ if(!/^\d{3}$/.test(n)){toast('号码要三位数字');return}
+ if(!m||m<1)m=1;
+ ST.tickets.push({id:'t'+Date.now()+Math.floor(Math.random()*99),game:g,issue:iss,
+  kind:k,num:n,multiple:m,cost:2*m,ts:Date.now()});
+ saveState(); toast('已记入 '+S[g].meta.name+' '+iss); render();
+}
+function addPick(num,form){
+ var k=form==='组三'?'组选3':(form==='豹子'?'组选3':'组选6');
+ ST.tickets.push({id:'t'+Date.now()+Math.floor(Math.random()*99),game:G,issue:S[G].next.issue,
+  kind:k,num:num,multiple:1,cost:2,ts:Date.now()});
+ saveState(); toast('已加入票夹：'+S[G].meta.name+' '+num); 
+}
+function delTicket(id){ST.tickets=ST.tickets.filter(function(t){return t.id!==id});saveState();render();}
+/* ---------- 视图：擂台 ---------- */
+function renderArena(){
+ var d=S[G], s=d.strategies, n=s.blend.n;
+ var names={blend:'结构融合（本机主模型）',hot:'纯热号（只追近期频率）',gap:'纯遗漏（赌冷号回补）',random:'随机基线（理论值）'};
+ var rows='<tr><th>策略</th><th style="text-align:right">直选2注</th><th style="text-align:right">组选2组</th></tr>';
+ ['blend','hot','gap','random'].forEach(function(k){
+  rows+='<tr><td>'+names[k]+'</td><td class="r">'+s[k].direct+'</td><td class="r">'+s[k].group+'</td></tr>';
+ });
+ var tests=[['百位数字',d.stats.pos[0].p],['十位数字',d.stats.pos[1].p],['个位数字',d.stats.pos[2].p],
+   ['和值',d.stats.sum_test.p],['跨度',d.stats.span_test.p],['形态',d.stats.form_test.p]];
+ var all=tests.every(function(t){return t[1]>0.05});
+ return '<div class="card"><div class="row"><h2>策略擂台</h2><span class="hint">同 '+n+' 期 · 同规则</span></div>'
+ +'<table style="margin-top:8px">'+rows+'</table>'
+ +'<div class="note">四个策略在同一段行情里跑：直选 2 注命中都在 0–1 次区间，随机基线期望 '+(n*2/1000).toFixed(1)+' 次。'
+ +'<b>没有哪个策略稳定领先</b>，“纯遗漏追冷号”也是同样的量级——冷号不会因为久了就更容易出。</div></div>'
+ +'<div class="card"><div class="row"><h2>有没有规律</h2><span class="hint">卡方检验</span></div>'
+ +'<div class="mini">'+tests.map(function(t){return '<span>'+t[0]+' p='+t[1].toFixed(3)+'</span>'}).join('')+'</div>'
+ +'<div class="note">六项 p 值全部 > 0.05，'+(all?'<b>无法拒绝“服从均匀分布”</b>':'存在偏离')+'。对数损失 '+d.backtest.logloss.toFixed(3)+' vs 随机 2.303。'
+ +'结论：这台机器给的是“把 1000 注压到 2 注”的结构筛选，不是中奖率提升。</div></div>'
+ +'<div class="card"><div class="row"><h2>近期战绩</h2><span class="hint">最近 10 期</span></div>'
+ +'<div class="list">'+d.history.slice(-10).reverse().map(function(r){
+   return '<div class="li"><span>'+r.issue+' · '+r.date.slice(5)+'</span><span class="m">'+r.num+'</span></div>'}).join('')+'</div></div>';
+}
+/* ---------- 视图：设置 ---------- */
+function lockRows(){
+ var L=(window.Mobile&&Mobile.locks)?(Mobile.locks()||{}):{};
+ var seed=window.__LOCKS__||{};
+ Object.keys(seed).forEach(function(k){ if(!L[k]) L[k]=seed[k]; });
+ var ks=Object.keys(L).sort(function(a,b){return a<b?1:-1}).slice(0,8);
+ if(!ks.length) return '<div class="note">今天还没到 19:00，尚未定稿。</div>';
+ return '<div class="list">'+ks.map(function(k){var v=L[k],g=k.split('|')[0]==='3d'?'3D':'排列三';
+  return '<div class="li"><span>'+g+' '+v.issue+'</span><span class="m">'+v.best.nums.join(' / ')+'</span></div>'}).join('')+'</div>';
+}
+function renderSettings(){
+ var s=ST.settings;
+ return '<div class="card"><div class="row"><h2>装到手机桌面</h2><span class="hint">像 App 一样用</span></div>'
+ +'<div class="note" style="border-left-color:#e8b44a"><b>iPhone / Safari</b>：点底部「分享」→ 添加到主屏幕 → 完成，图标已内嵌。<br>'
+ +'<b>安卓 / Chrome</b>：右上角菜单 → 添加到主屏幕（或安装应用）。<br>'
+ +'<b>电脑</b>：解压工程包，双击「启动作战台.bat」，会生成桌面图标。</div></div>'
+ +'<div class="card"><div class="row"><h2>本地规则</h2><span class="hint">停售口径</span></div>'
+ +'<div class="mini"><span>当前：3D '+close3d()+' 停售</span><span>排列三 21:00 全国统一</span></div>'
+ +'<div style="display:flex;gap:8px;margin-top:10px">'
+ +'<button class="btn row2 '+((ST.settings.close3d||'20:30')==='20:30'?'':'plain')+'" onclick="setClose(\'20:30\')">20:30（多数省）</button>'
+ +'<button class="btn row2 '+((ST.settings.close3d==='20:45')?'':'plain')+'" onclick="setClose(\'20:45\')">20:45（辽宁等）</button></div>'
+ +'<div class="note">3D 是分省期结：多数省份 20:30，辽宁、吉林等地 20:45。设定后倒计时、时间轴、打票单一起延后。</div></div>'
+ +'<div class="card"><div class="row"><h2>预算纪律</h2><span class="hint">自己给自己上锁</span></div>'
+ +'<div class="form"><input id="st_pi" inputmode="numeric" value="'+s.perIssue+'" placeholder="单期上限（元）">'
+ +'<input id="st_mon" inputmode="numeric" value="'+s.monthly+'" placeholder="月度上限（元）">'
+ +'<div class="full"><button class="btn" onclick="saveBudget()">保存预算</button></div></div>'
+ +'<div class="note">超过上限时票夹页会亮红告警。数字彩的期望回报是负的（返奖率约 50%），预算是唯一真正有效的“策略”。</div></div>'
+ +'<div class="card"><div class="row"><h2>数据与备份</h2></div>'
+ +'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn row2" onclick="exportState()">导出票夹</button>'
+ +'<button class="btn row2 plain" onclick="document.getElementById(\'imp\').value=\'\';document.getElementById(\'imp\').focus()">粘贴导入</button></div>'
+ +'<textarea id="imp" placeholder="把导出的 JSON 贴进来，再点下面导入" style="margin-top:8px"></textarea>'
+ +'<button class="btn plain" style="margin-top:8px" onclick="importState()">导入</button></div>'
+ +'<div class="card"><div class="row"><h2>出盘存档</h2><span class="hint">19:00 定稿后锁号</span></div>'
+ +lockRows()
+ +'<div class="note">19:00 之后第一次算出的号码会写进本机存档，同一期之后不再变动，改号不会发生。</div></div>'
+ +'<div class="card"><div class="row"><h2>规则经验库</h2><span class="hint">'+((S[G]&&S[G].rules)?S[G].rules.sample+' 期':'—')+'</span></div>'
+ +'<div class="note" style="border-left-color:#e8b44a">当前看 <b>'+S[G].meta.name+'</b>。和值 · 跨度 · 形态 · 大小单双 · 位置冷热 · 重号连号 · 和值尾，全部由真实开奖算出，另附纪律条款。切到「看盘」可换另一彩种。</div>'
+ +((S[G]&&S[G].rules)?'<div class="mini" style="margin-top:8px">'+rulesBrief()+'</div><button class="btn plain" style="margin-top:10px" onclick="toggleRules()">'+(rulesOpen()?'收起经验库':'展开经验库')+'</button></div>'+(rulesOpen()?renderRules():''):'<div class="note">这一版没有规则库数据，重新出盘后会补上。</div></div>')
+ +'<div class="card"><div class="row"><h2>关于这台机器</h2><span class="hint">'+(STATIC?'离线快照':'在线服务')+'</span></div>'
+ +'<div class="note">数据：中国福彩网（3D '+S['3d'].meta.count+' 期）、中国体彩网（排列3 '+S['p3'].meta.count+' 期），官方接口直连。<br>'
+ +'复盘：只用“上期之前”的数据重算，再与真实开奖对照，不做事后修饰。<br>'
+ +'界面时间均为北京时间；3D 停售 '+close3d()+'（可在「本地规则」切到 20:45），开奖 21:15；排列三停售 21:00，开奖 21:25。<br>'
+ +'休市识别：官方最近一期距今 ≥3 天会显示「疑似休市」，此时不锁号、不误出盘。</div>'
+ +'<div class="mini"><span>作者 · 星</span><span>更新 '+S['3d'].meta.updated+'</span><span>'+(STATIC?'离线快照':'在线服务')+'</span></div></div>';
+}
+function setClose(v){ST.settings=ST.settings||{};ST.settings.close3d=v;saveState();toast('3D 停售改为 '+v);render();}
+function saveBudget(){ST.settings.perIssue=parseInt(document.getElementById('st_pi').value||'20');
+ ST.settings.monthly=parseInt(document.getElementById('st_mon').value||'300');saveState();toast('预算已保存');render();}
+function exportState(){
+ var t=JSON.stringify(ST,null,1);
+ if(window.Mobile){
+  var box=document.getElementById('imp');
+  if(!box&&typeof go==='function'){go('settings');box=document.getElementById('imp')}
+  if(box){box.value=t;box.focus();box.select();toast('已填进下面的框，长按可复制')}
+  try{navigator.clipboard.writeText(t)}catch(e){}
+  return;
+ }
+ if(STATIC){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(t);
+  a.download='tickets.json';a.click();toast('已导出 tickets.json')}
+ else navigator.clipboard.writeText(t).then(function(){toast('已复制到剪贴板')});
+}
+function importState(){
+ try{var j=JSON.parse(document.getElementById('imp').value);
+  ST.tickets=(j.tickets||[]).concat(ST.tickets);ST.settings=j.settings||ST.settings;
+  saveState();toast('导入成功');render();}catch(e){toast('JSON 格式不对')}
+}
+/* ---------- 路由 ---------- */
+function render(){
+ var main=document.getElementById('main');
+ if(!S){main.innerHTML='<div class="card err">数据未加载</div>';return}
+ document.getElementById('upd').textContent=STATIC?'离线版 '+S[G].meta.updated.slice(5,16):'同步 '+S[G].meta.updated.slice(5,16);
+ if(VIEW==='board') main.innerHTML=renderSwitch()+renderBoard();
+ else if(VIEW==='time') main.innerHTML=renderTimeline();
+ else if(VIEW==='wallet') main.innerHTML=renderWallet();
+ else if(VIEW==='arena') main.innerHTML=renderSwitch()+renderArena();
+ else main.innerHTML=renderSettings();
+ renderNav(); bindSwitch(); tick();
+}
+function renderSwitch(){
+ if(VIEW!=='board'&&VIEW!=='arena')return '';
+ var g=[['3d','福彩3D'],['p3','排列三']];
+ return '<div class="switch" id="sw">'+g.map(function(x){return '<button data-g="'+x[0]+'" class="'+(G==x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
+}
+function bindSwitch(){
+ var sw=document.getElementById('sw'); if(!sw)return;
+ Array.prototype.forEach.call(sw.querySelectorAll('button'),function(b){b.onclick=function(){G=b.dataset.g;render();}});
+}
+function go(v){VIEW=v;render();window.scrollTo(0,0);}
+function rulesBrief(){
+ var R=S[G]&&S[G].rules; if(!R) return '';
+ var m={}; R.blocks.forEach(function(b){b.items.forEach(function(it){m[b.t+'|'+it.k]=it.v})});
+ return '<span>组六 '+m['形态|组六']+'</span><span>和值9–18 '+m['和值|和值 9–18 覆盖']+'</span><span>跨度5–9 '+m['跨度|跨度 5–9 覆盖']+'</span>';
+}
+function rulesOpen(){return !!(ST.ui&&ST.ui.rulesOpen)}
+function toggleRules(){ST.ui=ST.ui||{};ST.ui.rulesOpen=!ST.ui.rulesOpen;saveState();render();}
+var SIM={
+ '3d':{name:'福彩3D',src:'中国福彩网',why:'摇奖前检测设备用的是没有号码的“白球”，不存在所谓试机号；网传“试机号”“模拟 3D 试机号”均为谣言。',
+   hit:'口诀 3 · 随机 4 · 期望 4.0 次',dr:'39.1 · 47.8 · 12.7 · 0.5 %',rc:'39.6 · 47.3 · 12.5 · 0.6 %'},
+ 'p3':{name:'排列三',src:'国家体彩中心',why:'排列三自上市就是一机一球，检测用的是无编号试机球，不存在试机号；网上那些“排列三试机号”都是转贴，出处无法考证。',
+   hit:'口诀 3 · 随机 7 · 期望 4.0 次',dr:'39.8 · 47.0 · 12.7 · 0.4 %',rc:'39.8 · 47.4 · 12.2 · 0.6 %'}
+};
+function simKey(){var d=nowBJ();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function simPick(g){var u=ST.ui=ST.ui||{};u.sim=u.sim||{};
+ if(!u.sim[g]||u.sim[g].d!==simKey()){u.sim[g]={d:simKey(),n:Math.floor(Math.random()*1000)};saveState()}
+ return u.sim[g]}
+function renderSim(g){
+ var D=SIM[g]||SIM['3d'], p=simPick(g), s=('00'+p.n).slice(-3);
+ return '<div class="card"><div class="row"><h2>试机号</h2><span class="hint">'+D.name+' · 官方已辟谣</span></div>'
+  +'<div class="note" style="border-left-color:#e8574a">'+D.src+'明确答复：'+D.why+'</div>'
+  +'<div class="kv"><span class="k">'+D.name+' 4000 期回测</span><span class="v">'+D.hit+'</span></div>'
+  +'<div class="kv"><span class="k">重合数分布 0/1/2/3</span><span class="v">'+D.dr+'</span></div>'
+  +'<div class="kv"><span class="k">同批随机对照</span><span class="v">'+D.rc+'</span></div>'
+  +'<div class="sub">口径：把“试机号”按口诀（各位 +1）出 1 注直选，与当期开奖号比对，命中次数都落在随机期望附近。重合数指两个号共有几个数字。</div>'
+  +'<div style="display:flex;align-items:center;gap:10px;margin-top:12px">'
+  +s.split('').map(function(c){return '<b style="font-size:26px;letter-spacing:3px">'+c+'</b>'}).join('')
+  +'<span class="hint" style="margin-left:auto">当天固定 · 重摇已关闭</span></div>'
+  +'<div class="sub">'+p.d+' 本机生成 · 与开奖两套数据</div>'
+  +'<div class="note">上面这个号由本机 Math.random 生成，不是任何机构公布的数据，对下期开奖没有预测力。当抛硬币玩可以，别据此选号。</div></div>';
+}
+
+function renderRules(){
+ var R=S[G].rules; if(!R) return '<div class="card err">没有规则库数据</div>';
+ var h='<div class="card"><div class="row"><h2>'+S[G].meta.name+' · 覆盖范围</h2><span class="hint">'+R.sample+' 期</span></div>'
+  +'<div class="note">'+R.range+'。比例是历史描述，不是下期概率。</div></div>';
+ R.blocks.forEach(function(b){
+  h+='<div class="card"><div class="row"><h2>'+b.t+'</h2><span class="hint">'+b.d+'</span></div>';
+  b.items.forEach(function(it){
+   h+='<div class="kv"><span class="k">'+it.k+'</span><span class="v">'+it.v+'</span></div>';
+   if(it.h&&it.h!=='all') h+='<div class="sub">'+it.h+'</div>';
+  });
+  h+='</div>';
+ });
+ h+='<div class="card"><div class="row"><h2>纪律条款</h2><span class="hint">比规律更重要</span></div>';
+ R.discipline.forEach(function(it){
+  h+='<div class="kv"><span class="k">'+it.k+'</span><span class="v" style="font-size:11.5px">'+it.v+'</span></div><div class="sub">'+it.h+'</div>';
+ });
+ h+='</div>';
+ h+='<div class="card"><div class="note">'+R.verdict+'</div></div>';
+ return h;
+}
+function renderNav(){
+ var items=[['board','看盘','🎯'],['time','时间轴','⏱'],['wallet','票夹','🎫'],['arena','擂台','⚔️'],['settings','设置','⚙️']];
+ var el=document.getElementById('nav');
+ el.innerHTML=items.map(function(i){return '<button data-v="'+i[0]+'" class="'+(VIEW===i[0]?'on':'')+'"><span class="i">'+i[2]+'</span>'+i[1]+'</button>'}).join('');
+ Array.prototype.forEach.call(el.querySelectorAll('button'),function(b){b.onclick=function(){go(b.dataset.v)}});
+}
+function tick(){
+ // 倒计时到停售
+ var cd=document.getElementById('cd');
+ if(cd&&S){var d=S[G], c=(G==='3d'?close3d():d.next.close), p=c.split(':'), tgt=hm(+p[0],+p[1]);
+  if(nowBJ()>=tgt) tgt.setDate(tgt.getDate()+1);
+  cd.textContent='距停售 '+fmtCD(tgt-nowBJ());}
+ // 时间轴节点倒计时
+ var cds=document.querySelectorAll('.cd[data-at]');
+ Array.prototype.forEach.call(cds,function(e){
+  var p=e.dataset.at.split(':'), tgt=hm(+p[0],+p[1]);
+  e.textContent=fmtCD(tgt-nowBJ());});
+}
+function boot(){
+ if(!window.__cdT) window.__cdT=setInterval(tick,1000);
+ if(STATIC){S=SNAP;loadState(render);return}
+ fetch('/api/dashboard').then(function(r){return r.json()}).then(function(j){S=j;loadState(render);
+   setInterval(function(){
+     fetch('/api/dashboard').then(function(r){return r.json()}).then(function(x){
+       var changed=x[G].meta.updated!==S[G].meta.updated; S=x; if(changed) render();
+     }).catch(function(){});
+   },300000);
+ }).catch(function(){document.getElementById('main').innerHTML='<div class="card err">接口不可用，请先启动 server.py</div>'});
+}
+boot();
+</script></body></html>

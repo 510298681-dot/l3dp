@@ -1,0 +1,8 @@
+{"date": "2026-12-01", "game": "3d", "issue": "2026321", "actual": "089", "picks": ["816", "846"], "direct": false, "group": false, "picks_recalled": ["370", "310"], "source": "19:00 出盘", "recalc": true}
+{"date": "2026-12-01", "game": "p3", "issue": "2026321", "actual": "493", "picks": ["260", "290"], "direct": false, "group": false, "picks_recalled": ["957", "953"], "source": "19:00 出盘", "recalc": true}
+{"date": "2026-12-01", "game": "3d", "issue": "2026321", "actual": "089", "picks": ["089", "082"], "direct": true, "group": true}
+{"date": "2026-12-01", "game": "p3", "issue": "2026321", "actual": "493", "picks": ["493", "293"], "direct": true, "group": true}
+{"date": "2026-12-01", "game": "3d", "issue": "2026321", "actual": "089", "picks": ["816", "846"], "direct": false, "group": false}
+{"date": "2026-12-01", "game": "p3", "issue": "2026321", "actual": "493", "picks": ["260", "290"], "direct": false, "group": false}
+{"date": "2026-12-07", "game": "3d", "issue": "2026327", "actual": "768", "picks": ["120", "180"], "direct": false, "group": false}
+{"date": "2026-12-07", "game": "p3", "issue": "2026327", "actual": "970", "picks": ["172", "972"], "direct": false, "group": false}
