@@ -5,14 +5,17 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: 探测数据源连通性
+      - name: 通过代理探测
         run: |
-          for u in \
-            "https://www.cwl.gov.cn/" \
-            "https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=3d&issueCount=&issueStart=&issueEnd=&dayStart=2026-11-01&dayEnd=2026-12-08&pageNo=1&pageSize=10&week=&systemType=PC" \
-            "https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=35&provinceId=0&pageSize=10&isVerify=1&pageNo=1" \
-            "https://datachart.500.com/sd/history/newinc/history.php?start=2026300&end=2026328" \
-            "https://www.55128.cn/" ; do
-            echo "=== $u"
-            curl -m 15 -s -o /dev/null -w "http=%{http_code} time=%{time_total}\n" "$u" || echo "curl exit=$?"
+          API="https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=3d&issueCount=&issueStart=&issueEnd=&dayStart=2026-11-20&dayEnd=2026-12-08&pageNo=1&pageSize=5&week=&systemType=PC"
+          for p in \
+            "https://api.allorigins.win/raw?url=" \
+            "https://corsproxy.io/?" \
+            "https://api.codetabs.com/v1/proxy?quest=" ; do
+            echo "=== $p"
+            curl -m 20 -s -o /tmp/out.txt -w "http=%{http_code} bytes=%{size_download}\n" "$p$API" || echo "curl exit=$?"
+            head -c 200 /tmp/out.txt; echo
           done
+          echo "=== jina"
+          curl -m 25 -s -o /tmp/j.txt -w "http=%{http_code} bytes=%{size_download}\n" "https://r.jina.ai/$API" || echo "curl exit=$?"
+          head -c 300 /tmp/j.txt; echo
