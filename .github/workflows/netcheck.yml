@@ -1,0 +1,18 @@
+name: netcheck
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 探测数据源连通性
+        run: |
+          for u in \
+            "https://www.cwl.gov.cn/" \
+            "https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=3d&issueCount=&issueStart=&issueEnd=&dayStart=2026-11-01&dayEnd=2026-12-08&pageNo=1&pageSize=10&week=&systemType=PC" \
+            "https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=35&provinceId=0&pageSize=10&isVerify=1&pageNo=1" \
+            "https://datachart.500.com/sd/history/newinc/history.php?start=2026300&end=2026328" \
+            "https://www.55128.cn/" ; do
+            echo "=== $u"
+            curl -m 15 -s -o /dev/null -w "http=%{http_code} time=%{time_total}\n" "$u" || echo "curl exit=$?"
+          done
