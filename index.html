@@ -219,7 +219,7 @@ function renderPick(d){
   :(d.locked?'<b style="color:#3fbf83">已锁定</b> · ':'')+b.nums.length+' 注 · 直选/组选');
  var body=gt==='stop'?'<div class="note" style="border-left-color:#e8574a">'+(gtip||'本月预算已用尽')+'。这期不给号，不是模型没算出来，是闸门不让买。</div>'
   :('<div class="picks">'+picks+'</div><div class="grp"><div class="t">组选'+(gt==='cut'?'':'备选')+'</div><div class="chips">'+grp+'</div></div>');
- var gnote=(gt==='cut')?'<div class="note" style="border-left-color:#e8b44a">闸门执行：'+(gtip||'连亏到阈值')+'。直选停买，只留 1 组组选，2 元——不是模型改主意，是纪律在拦号。</div>':'';
+ var gnote=(gt==='cut')?'<div class="note" style="border-left-color:#e8b44a">闸门执行：'+(gtip||'连亏到阈值')+'。本期只买这一组，2 元——不是模型改主意，是纪律在拦号。</div>':'';
  return '<div class="card"><div class="row"><h2>本期精选</h2><span class="hint">'+head+'</span></div>'
   +body+gnote+'</div>';
 }
