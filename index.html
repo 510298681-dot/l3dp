@@ -1103,7 +1103,7 @@ function tick(){
 }
 function pullOnline(){
  if(!window.fetch||!window.location) return;
- fetch('https://raw.githubusercontent.com/510298681-dot/l3dp/main/snapshot.json',{cache:'no-store'})
+ fetch('https://raw.githubusercontent.com/510298681-dot/l3dp/master/snapshot.json',{cache:'no-store'})
   .then(function(r){return r.ok?r.json():null})
   .then(function(j){
     if(!j||!j['3d']||!j['p3']) return;
