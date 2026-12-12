@@ -380,6 +380,14 @@ function renderTrend(){
   +'<div class="sub">追热、回补、杀号、重号、和值、跨度——六种看图法全部落在随机应有值附近（±3% 以内），p 值都过不了 0.05。'
   +'也就是说：走势图上你看出的“大概率”，回测里和瞎选一样。图是有用的，用处是让你看清 52% 是怎么被摊掉的。</div></div>':'');
 }
+function renderStale(){
+ var I=(EXTRA.integrity||{})[G]; if(!I) return '';
+ var age=I.age_days;
+ if(age==null||age<=1) return '';
+ return '<div class="card" style="border-color:#e5484d66;background:linear-gradient(180deg,#e5484d1a,#0f0f12);padding:10px 13px">'
+  +'<div style="font-size:14px;font-weight:800;color:#f0b3b5">数据已停更 '+age+' 天</div>'
+  +'<div style="font-size:11.5px;color:#a9b4c6;margin-top:3px">最新一期停留在 '+I.latest+'（'+I.latest_date+'）。页面上的号、账、锁都可能过期，先修抓数，别照着旧数买。</div></div>';
+}
 function renderClock(){
  var now=new Date(); var hm=now.getHours()*60+now.getMinutes();
  var G2=[["福彩3D",20*60+30,21*60+15,18*60+52,19*60+2,20*60+15],
@@ -438,7 +446,7 @@ function renderBoard(){
   +'<span>组选2组 '+d.backtest['组选@2']+'/'+d.backtest.n+'（随机 '+(d.backtest.n*12/1000).toFixed(1)+'）</span>'
   +'<span>独胆 '+((d.backtest['独胆1']/(d.backtest.n*3))*100).toFixed(1)+'%</span>'
   +'<span>对数损失 '+d.backtest.logloss.toFixed(3)+' vs 2.303</span></div></div>'
-  +renderAction()+renderClock()+renderRitual()+renderPaths()+renderTrend()+VD+renderTiers()+renderFullhist()+renderEntropy()+renderAudit()+renderShadow()+renderLockGuard()+renderDiscipline()+renderBook(d)
+  +renderStale()+renderAction()+renderClock()+renderRitual()+renderPaths()+renderTrend()+VD+renderTiers()+renderFullhist()+renderEntropy()+renderAudit()+renderShadow()+renderLockGuard()+renderDiscipline()+renderBook(d)
   +'<div class="card"><div class="row"><h2>大数据体检</h2><span class="hint">样本 '+d.meta.count+' 期</span></div>'
   +'<div class="mini"><span>近30期热号 '+hot+'</span><span>冷号 '+cold+'</span><span>重号率 '+(st.repeat_rate*100).toFixed(0)+'%</span></div></div>'
   +renderVerify(G)+renderLookup()+renderSim(G);
