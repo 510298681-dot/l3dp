@@ -1101,9 +1101,19 @@ function tick(){
   var p=e.dataset.at.split(':'), tgt=hm(+p[0],+p[1]);
   e.textContent=fmtCD(tgt-nowBJ());});
 }
+function pullOnline(){
+ if(!window.fetch||!window.location) return;
+ fetch('https://raw.githubusercontent.com/510298681-dot/l3dp/main/snapshot.json',{cache:'no-store'})
+  .then(function(r){return r.ok?r.json():null})
+  .then(function(j){
+    if(!j||!j['3d']||!j['p3']) return;
+    var a=(S['3d'].meta.updated||''), b=(j['3d'].meta.updated||'');
+    if(b>a){S=j; render(); toast('已同步在线数据 '+b.slice(5,16));}
+  }).catch(function(){});
+}
 function boot(){
  if(!window.__cdT) window.__cdT=setInterval(tick,1000);
- if(STATIC){S=SNAP;loadState(render);return}
+ if(STATIC){S=SNAP;loadState(function(){render();pullOnline();});return}
  fetch('/api/dashboard').then(function(r){return r.json()}).then(function(j){S=j;loadState(render);
    setInterval(function(){
      fetch('/api/dashboard').then(function(r){return r.json()}).then(function(x){
