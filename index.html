@@ -254,7 +254,7 @@ function renderStruct(d){
 function phaseInfo(){
  var n=nowBJ(), mins=n.getHours()*60+n.getMinutes(), c3=c3min(), sd=staleDays();
  if(sd>=3) return {c:'#7d879b',t:'疑似休市 / 尚未开奖',s:'官方 3D 最近一期 '+S['3d'].latest.date+'，已停更 '+sd+' 天，以官方公告为准'};
- if(mins<19*60) return {c:'#4aa8e8',t:'今日出盘 19:00',s:'现在不用做任何事，模型到点自动定稿'};
+ if(mins<19*60) return {c:'#4aa8e8',t:'今日 18:52 起自动跑',s:'预备号 → 19:02 正式锁 → 20:15 兜底，到点自动定稿'};
  if(mins<c3-10) return {c:'#e8b44a',t:'已出盘 · 3D 打票窗口',s:fmtHM(c3-10)+' 前必须打完 3D（'+close3d()+' 期结）'};
  if(mins<20*60+50) return {c:'#e5484d',t:'3D 已截止 · 排列三还剩',s:'20:50 前打完排列三（21:00 期结）'};
  if(mins<21*60+15) return {c:'#7d879b',t:'打票已全部截止',s:'21:15 福彩3D 开奖，21:25 排列三开奖'};
@@ -295,6 +295,33 @@ function renderAction(){
   +'<div style="font-size:10.5px;color:#78839a">'+(D.buy_today?'计划日':'非计划日')+'</div></div>'
   +'<div style="font-size:11.5px;color:#a9b4c6;margin-top:4px">'+sub+'</div></div>';
 }
+function renderClock(){
+ var now=new Date(); var hm=now.getHours()*60+now.getMinutes();
+ var G2=[["福彩3D",20*60+30,21*60+15,18*60+52,19*60+2,20*60+15],
+         ["排列三",21*60,21*60+25,18*60+52,19*60+2,20*60+15]];
+ function fmt(m){var d=Math.abs(m-hm),h=Math.floor(d/60),mm=d%60;return (h?h+' 小时 ':'')+mm+' 分';}
+ var rows=G2.map(function(x){
+  var stop=x[1],draw=x[2],closed=hm>=stop,hour=(draw-hm);
+  var st=closed?'已停售':'停售还剩 '+fmt(stop);
+  var col=closed?'#78839a':'#e8b44a';
+  return '<tr><td style="padding:6px 4px;border-bottom:1px solid #161b24">'+x[0]+'</td>'
+   +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24;color:#a9b4c6">'+String(Math.floor(stop/60)).padStart(2,'0')+':'+String(stop%60).padStart(2,'0')+' 停售</td>'
+   +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24;color:#a9b4c6">'+String(Math.floor(draw/60)).padStart(2,'0')+':'+String(draw%60).padStart(2,'0')+' 开奖</td>'
+   +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24;color:'+col+';font-weight:600">'+st+'</td></tr>';
+ }).join('');
+ var lr=(EXTRA.lockg&&EXTRA.lockg.last_run)||{};
+ var chain=[["18:52 预备号",lr.pre],["19:02 正式锁",lr.lock],["20:15 兜底锁",lr.guard]].map(function(x){
+  return '<span style="display:inline-block;margin:0 8px 4px 0;font-size:11.5px;color:'+(x[1]?'#57d38c':'#78839a')+'">'+(x[1]?'✓':'○')+' '+x[0]+'</span>';
+ }).join('');
+ return '<div class="card"><div class="row"><h2>今日时间线</h2><span class="hint">买之前先看钟</span></div>'
+  +'<table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr>'
+  +'<th style="text-align:left;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">彩种</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">停售</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">开奖</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">现在</th></tr></thead><tbody>'+rows+'</tbody></table>'
+  +'<div style="margin-top:8px">'+chain+'</div>'
+  +'<div class="sub">停售后就是停售了，不受"再想想"影响。三个触发点任一成功都会留痕，全空的那天就是没锁上。</div></div>';
+}
 function renderVerdict(){
  var F=EXTRA.fullhist, T=EXTRA.tiers;
  if(!F||!T) return '';
@@ -326,7 +353,7 @@ function renderBoard(){
   +'<span>组选2组 '+d.backtest['组选@2']+'/'+d.backtest.n+'（随机 '+(d.backtest.n*12/1000).toFixed(1)+'）</span>'
   +'<span>独胆 '+((d.backtest['独胆1']/(d.backtest.n*3))*100).toFixed(1)+'%</span>'
   +'<span>对数损失 '+d.backtest.logloss.toFixed(3)+' vs 2.303</span></div></div>'
-  +renderAction()+VD+renderTiers()+renderFullhist()+renderEntropy()+renderAudit()+renderShadow()+renderLockGuard()+renderDiscipline()+renderBook(d)
+  +renderAction()+renderClock()+VD+renderTiers()+renderFullhist()+renderEntropy()+renderAudit()+renderShadow()+renderLockGuard()+renderDiscipline()+renderBook(d)
   +'<div class="card"><div class="row"><h2>大数据体检</h2><span class="hint">样本 '+d.meta.count+' 期</span></div>'
   +'<div class="mini"><span>近30期热号 '+hot+'</span><span>冷号 '+cold+'</span><span>重号率 '+(st.repeat_rate*100).toFixed(0)+'%</span></div></div>'
   +renderVerify(G)+renderLookup()+renderSim(G);
@@ -359,7 +386,7 @@ function renderTimeline(){
  var nx=nodes[nextIdx+1]?nodes[nextIdx+1].tt:'今日流程已结束';
  return '<div class="card"><div class="row"><h2>今天的流程</h2><span class="hint">北京时间</span></div>'
  +'<div class="note" style="border-left-color:#4aa8e8">现在：<b>'+(nodes[nextIdx]?nodes[nextIdx].tt:'未开始')+'</b>　下一步：<b>'+nx+'</b><br>'
- +'出盘 19:00 → 打票（3D '+fmtHM(c3min()-10)+' 前 / 排列三 20:50 前）→ 开奖 21:15 / 21:25 → 复盘 21:40 自动跑</div>'
+ +'18:52 预备 · 19:02 定稿 · 20:15 兜底 → 打票（3D '+fmtHM(c3min()-10)+' 前 / 排列三 20:50 前）→ 开奖 21:15 / 21:25 → 复盘 21:40 自动跑</div>'
  +'<div class="tl">'+out+'</div></div>'
  +'<div class="card"><div class="row"><h2>打票单</h2><span class="hint">复制给店主</span></div>'
  +'<div id="slip" class="note" style="white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#c9d2e0">'+slipText()+'</div>'
