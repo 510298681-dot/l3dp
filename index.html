@@ -611,7 +611,10 @@ function renderWallet(){
   totalCost+=tcost(t); totalWin+=r.win;
   var badge=r.st==='win'?'<span class="ok">中 '+r.win+'</span>':(r.st==='lose'?'<span class="bad">未中</span>':'<span class="gold">待开奖</span>');
   rows+='<div class="tk"><div><div class="l">'+dd.meta.name+' '+t.issue+' '+t.kind+' ×'+t.multiple+'</div>'
-   +'<div class="n">'+t.num+'</div></div><div class="r">'+badge
+   +'<div class="n">'+t.num+(function(){var L=(EXTRA.locks||{})[t.game+'|'+t.issue];if(!L)return '';
+      var sm=t.num.split('').sort().join('');
+      var hit=L.best.nums.indexOf(t.num)>=0||(L.group||[]).some(function(g){return g.n===sm});
+      return hit?'':'<span style="color:#e8574a;font-size:10.5px;margin-left:6px">≠锁号</span>';})()+'</div></div><div class="r">'+badge
    +'<div><span class="del" onclick="delTicket(\''+t.id+'\')">删除</span></div></div></div>';
  });
  var pnl=totalWin-totalCost;
@@ -636,7 +639,13 @@ function renderWallet(){
  +'<div class="b"><div class="k">中奖</div><div class="v '+(totalWin>0?'ok':'')+'">'+totalWin.toFixed(0)+'</div></div>'
  +'<div class="b"><div class="k">盈亏</div><div class="v '+(pnl>=0?'ok':'bad')+'">'+money(pnl)+'</div></div></div>'
  +(warn?'<div class="note" style="border-left-color:#e5484d;color:#f0b3b5">预算告警：已超过单期上限（'+(st3.perIssue)+' 元）或月度上限（'+(st3.monthly)+' 元），建议停手一期。</div>':'')
- +fuseMsg+'</div>'
+ +fuseMsg+(function(){var lk=EXTRA.locks||{},chk=0,ok=0;
+  ts.forEach(function(t){var L=lk[t.game+'|'+t.issue];if(!L)return;chk++;
+   var sm=t.num.split('').sort().join('');
+   if(L.best.nums.indexOf(t.num)>=0||(L.group||[]).some(function(g){return g.n===sm}))ok++;});
+  if(!chk)return '';
+  return '<div class="sub" style="margin-top:6px">对照事前锁号：'+chk+' 张票里 '+ok+' 张与锁号一致（'+Math.round(ok*100/chk)+'%）。不一致就是那一刻自己改了号，不在这套模型里，也不在账里。</div>';
+ })()+'</div>'
  +'<div class="card"><div class="row"><h2>记一张票</h2><span class="hint">自动对奖</span></div>'
  +'<div class="form">'
  +'<select id="tk_game" onchange="syncIssue()"><option value="3d">福彩3D</option><option value="p3">排列三</option></select>'
