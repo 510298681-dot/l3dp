@@ -273,8 +273,24 @@ function banner(){
     +(I.dup?' · 重复 '+I.dup:'')+' · '+I.year+' 年 '+('00'+I.seq_from).slice(-3)+'–'+('00'+I.seq_to).slice(-3)
     +(I.missing?' · 缺期 '+I.missing:' 期号连续')+' · 最新 '+I.latest_date.slice(5)+'（'+I.age_days+' 天前）</div>';})()+'</div>';
 }
+function renderVerdict(){
+ var F=EXTRA.fullhist, T=EXTRA.tiers;
+ if(!F||!T) return '';
+ var d=F['3d'];
+ return '<div class="card" style="border-color:#3a3120;background:linear-gradient(180deg,#1a1710,#0f0f12)">'
+ +'<div class="row"><h2 style="color:#e8b44a">这个台是干什么的</h2><span class="hint">结论先摆在这</span></div>'
+ +'<div class="list">'
+ +'<div class="li"><span>13 年全量回放</span><span class="m">'+d.n+' 期必亏 '+Math.abs(d.net_direct)+' 元</span></div>'
+ +'<div class="li"><span>7 个常用招样本外</span><span class="m">FDR 后全不显著</span></div>'
+ +'<div class="li"><span>直选中一次</span><span class="m">等 2.7 年 · 砸 2000 元</span></div>'
+ +'<div class="li"><span>所有档位返奖</span><span class="m">48–56%，与买法无关</span></div>'
+ +'</div>'
+ +'<div class="note" style="border-left-color:#e8b44a">所以它只做三件事：19:00 锁号存档、按余钱配速、逐期结算。不预测号码，也不假装能预测。</div>'
+ +'</div>';
+}
 function renderBoard(){
  var d=S[G], st=d.stats;
+ var VD=renderVerdict();
  var hot=st.hot30_list.map(function(x){return x.d+'号'+x.n+'次'}).join(' · ');
  var cold=st.cold30.map(function(x){return x.d+'号'+x.n+'次'}).join(' · ');
  var rv=d.review;
@@ -288,7 +304,7 @@ function renderBoard(){
   +'<span>组选2组 '+d.backtest['组选@2']+'/'+d.backtest.n+'（随机 '+(d.backtest.n*12/1000).toFixed(1)+'）</span>'
   +'<span>独胆 '+((d.backtest['独胆1']/(d.backtest.n*3))*100).toFixed(1)+'%</span>'
   +'<span>对数损失 '+d.backtest.logloss.toFixed(3)+' vs 2.303</span></div></div>'
-  +renderTiers()+renderFullhist()+renderAudit()+renderDiscipline()+renderBook(d)
+  +VD+renderTiers()+renderFullhist()+renderAudit()+renderDiscipline()+renderBook(d)
   +'<div class="card"><div class="row"><h2>大数据体检</h2><span class="hint">样本 '+d.meta.count+' 期</span></div>'
   +'<div class="mini"><span>近30期热号 '+hot+'</span><span>冷号 '+cold+'</span><span>重号率 '+(st.repeat_rate*100).toFixed(0)+'%</span></div></div>'
   +renderVerify(G)+renderLookup()+renderSim(G);
