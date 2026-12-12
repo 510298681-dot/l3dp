@@ -273,6 +273,22 @@ function banner(){
     +(I.dup?' · 重复 '+I.dup:'')+' · '+I.year+' 年 '+('00'+I.seq_from).slice(-3)+'–'+('00'+I.seq_to).slice(-3)
     +(I.missing?' · 缺期 '+I.missing:' 期号连续')+' · 最新 '+I.latest_date.slice(5)+'（'+I.age_days+' 天前）</div>';})()+'</div>';
 }
+function renderAction(){
+ var D=EXTRA.disc, a=S['3d'], b=S['p3'];
+ if(!D) return '';
+ var g1=a.pick.gate, g2=b.pick.gate;
+ var nums=function(x){var p=x.pick; return p.best.nums.length?('直选 '+p.best.nums.join('/')):('组选 '+(p.group[0]?p.group[0].n:'—'));};
+ var body, col, sub;
+ if(g1==='stop'||g2==='stop'){ col='#78839a'; body='今天不买'; sub='本月预算用尽，闸门停手'; }
+ else if(!D.buy_today){ col='#3fbf83'; body='今天不买'; sub='不在计划日 · 省下 4 元'; }
+ else { col='#e8b44a'; body='今天买 2 注';
+   sub='福彩3D '+nums(a)+' ｜ 排列三 '+nums(b)+' ｜ 共 4 元'; }
+ return '<div class="card" style="border-color:'+col+'66;background:linear-gradient(180deg,'+col+'1a,#0f0f12);padding:11px 13px">'
+  +'<div style="display:flex;justify-content:space-between;align-items:baseline">'
+  +'<div style="font-size:16px;font-weight:800;color:'+col+'">'+body+'</div>'
+  +'<div style="font-size:10.5px;color:#78839a">'+(D.buy_today?'计划日':'非计划日')+'</div></div>'
+  +'<div style="font-size:11.5px;color:#a9b4c6;margin-top:4px">'+sub+'</div></div>';
+}
 function renderVerdict(){
  var F=EXTRA.fullhist, T=EXTRA.tiers;
  if(!F||!T) return '';
@@ -304,7 +320,7 @@ function renderBoard(){
   +'<span>组选2组 '+d.backtest['组选@2']+'/'+d.backtest.n+'（随机 '+(d.backtest.n*12/1000).toFixed(1)+'）</span>'
   +'<span>独胆 '+((d.backtest['独胆1']/(d.backtest.n*3))*100).toFixed(1)+'%</span>'
   +'<span>对数损失 '+d.backtest.logloss.toFixed(3)+' vs 2.303</span></div></div>'
-  +VD+renderTiers()+renderFullhist()+renderEntropy()+renderAudit()+renderShadow()+renderDiscipline()+renderBook(d)
+  +renderAction()+VD+renderTiers()+renderFullhist()+renderEntropy()+renderAudit()+renderShadow()+renderDiscipline()+renderBook(d)
   +'<div class="card"><div class="row"><h2>大数据体检</h2><span class="hint">样本 '+d.meta.count+' 期</span></div>'
   +'<div class="mini"><span>近30期热号 '+hot+'</span><span>冷号 '+cold+'</span><span>重号率 '+(st.repeat_rate*100).toFixed(0)+'%</span></div></div>'
   +renderVerify(G)+renderLookup()+renderSim(G);
