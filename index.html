@@ -132,6 +132,8 @@ textarea{width:100%;min-height:110px;background:#0e1219;border:1px solid var(--l
  flex-direction:column;align-items:center;gap:3px}
 .nav button .i{font-size:17px;line-height:1}
 .nav button.on{color:var(--gold)}
+#main.compact .sec{display:none}
+.compactbtn{margin-left:auto;font-size:11px;color:#8792a6;background:none;border:1px solid #232a36;border-radius:6px;padding:4px 8px}
 </style></head>
 <body>
 <div id="app">
@@ -305,7 +307,7 @@ function ritual(game,issue){
 }
 function renderRitual(){
  var g=S[G], iss=g.next.issue, r=ritual(G,iss);
- return '<div class="card"><div class="row"><h2>派号器 · 可验算</h2><span class="hint">'+g.meta.name+' '+iss+'</span></div>'
+ return '<div class="card sec"><div class="row"><h2>派号器 · 可验算</h2><span class="hint">'+g.meta.name+' '+iss+'</span></div>'
   +'<div class="stat"><div class="b"><div class="k">直选</div><div class="v">'+r.direct+'</div></div>'
   +'<div class="b"><div class="k">组选</div><div class="v">'+r.group+'</div></div>'
   +'<div class="b"><div class="k">成本</div><div class="v">4 元</div></div></div>'
@@ -326,7 +328,7 @@ function renderPaths(){
    +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24">'+r.issues+' 期</td>'
    +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24;color:#e8b44a">约 '+(r.issues/365).toFixed(2)+' 年</td>'
    +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24;color:#e8574a">'+r.net+'</td></tr>';}).join('');
- return '<div class="card"><div class="row"><h2>三种买法，一个期望</h2><span class="hint">重排不重价</span></div>'
+ return '<div class="card sec"><div class="row"><h2>三种买法，一个期望</h2><span class="hint">重排不重价</span></div>'
   +'<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>'
   +'<th style="text-align:left;color:#8792a6;font-weight:500;padding:5px 4px">买法</th>'
   +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px">每期</th>'
@@ -367,7 +369,7 @@ function renderTrend(){
     +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24">'+it.lift.toFixed(2)+'×</td>'
     +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24;color:'+col+'">'+(it.pv>0.05?'不显著':it.pv.toFixed(4))+'</td></tr>';
   }).join(''):'');
- return '<div class="card"><div class="row"><h2>走势图</h2><span class="hint">'+G.toUpperCase()+' · 只记录不预测</span></div>'
+ return '<div class="card sec"><div class="row"><h2>走势图</h2><span class="hint">'+G.toUpperCase()+' · 只记录不预测</span></div>'
   +strip
   +'<div class="sub" style="margin-top:8px">颜色深＝这 30 期出得多，“遗”＝距上次出现多少期。图能告诉你的是过去，不是下一期。</div></div>'
   +(V?'<div class="card"><div class="row"><h2>看图能不能看出“大概率”</h2><span class="hint">'+V.n+' 期样本外回测</span></div>'
@@ -402,7 +404,7 @@ function renderPlan(){
    +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24">'+r2.gap+' 期</td>'
    +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24;color:#e8b44a">'+r2.p19+'%</td></tr>';
  });
- return '<div class="card"><div class="row"><h2>预算规划器</h2><span class="hint">钱 → 覆盖 → 见奖节奏</span></div>'
+ return '<div class="card sec"><div class="row"><h2>预算规划器</h2><span class="hint">钱 → 覆盖 → 见奖节奏</span></div>'
   +'<table style="width:100%;border-collapse:collapse;font-size:11.5px"><thead><tr>'
   +'<th rowspan="2" style="text-align:left;color:#8792a6;font-weight:500;padding:4px">每期</th>'
   +'<th colspan="3" style="text-align:center;color:#8792a6;font-weight:500;padding:4px;border-bottom:1px solid #1e2430">买直选</th>'
@@ -426,7 +428,7 @@ function renderPower(){
   return '<tr><td style="padding:6px 4px;border-bottom:1px solid #161b24;color:'+hot+';font-weight:700">'+r.lift+'×</td>'
    +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24">'+r.n_h1.toLocaleString()+' 注</td>'
    +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24;color:#a9b4c6">'+(r.days>=365?(r.days/365).toFixed(1)+' 年':r.days+' 天')+'</td></tr>';}).join('');
- return '<div class="card"><div class="row"><h2>多久能判真假</h2><span class="hint">序贯判决 · α 0.05 / β 0.20</span></div>'
+ return '<div class="card sec"><div class="row"><h2>多久能判真假</h2><span class="hint">序贯判决 · α 0.05 / β 0.20</span></div>'
   +'<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>'
   +'<th style="text-align:left;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">真实优势</th>'
   +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">判出“有优势”要下</th>'
@@ -441,7 +443,7 @@ function renderChain(){
   return '<tr><td style="padding:5px 4px;border-bottom:1px solid #161b24">'+r.game.toUpperCase()+' '+r.issue.slice(-3)+'</td>'
    +'<td style="text-align:right;padding:5px 4px;border-bottom:1px solid #161b24;color:#78839a;font-size:10.5px">'+r.ts.slice(5,16)+'</td>'
    +'<td style="text-align:right;padding:5px 4px;border-bottom:1px solid #161b24;font-family:monospace;font-size:10.5px;color:#e8b44a">'+r.hash+'</td></tr>';}).join('');
- return '<div class="card"><div class="row"><h2>存证指纹</h2><span class="hint">'+C.n+' 期已上链</span></div>'
+ return '<div class="card sec"><div class="row"><h2>存证指纹</h2><span class="hint">'+C.n+' 期已上链</span></div>'
   +'<div class="sub" style="margin-bottom:6px">当前链根（可对外报号）：</div>'
   +'<div style="font-family:monospace;font-size:11.5px;color:#e8b44a;word-break:break-all;background:#11141a;padding:8px;border-radius:6px">'+C.root+'</div>'
   +'<table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:8px"><thead><tr>'
@@ -575,7 +577,7 @@ function toast(m){var e=document.createElement('div');e.textContent=m;
 function renderTiers(){
  var T=EXTRA.tiers; if(!T||!T.rows) return '';
  var modeName={direct:'直选',g6:'组选六',g3:'组选三'};
- var h='<div class="card"><div class="row"><h2>档位表</h2><span class="hint">同样的钱，不同打法</span></div>'
+ var h='<div class="card sec"><div class="row"><h2>档位表</h2><span class="hint">同样的钱，不同打法</span></div>'
  +'<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>'
  +'<th style="text-align:left;color:#8792a6;font-weight:500;padding:6px 4px;border-bottom:1px solid #1e2430">预算</th>'
  +Object.keys(modeName).map(function(k){return '<th style="text-align:right;color:#8792a6;font-weight:500;padding:6px 4px;border-bottom:1px solid #1e2430">'+modeName[k]+'</th>'}).join('')
@@ -615,7 +617,7 @@ function renderEntropy(){
  var mx=Math.max(ps['0'].p,ps['1'].p,ps['2'].p);
  var mi=Math.max(ps['0'].mi_prev,ps['1'].mi_prev,ps['2'].mi_prev);
  var pairMin=Math.min(pr['01'].p,pr['02'].p,pr['12'].p);
- return '<div class="card"><div class="row"><h2>信号存在性检验</h2><span class="hint">'+E.n+' 期 · 不看规则只看依赖</span></div>'
+ return '<div class="card sec"><div class="row"><h2>信号存在性检验</h2><span class="hint">'+E.n+' 期 · 不看规则只看依赖</span></div>'
  +'<div class="list">'
  +'<div class="li"><span>各位数字分布（球有没有偏）</span><span class="m">卡方 p='+mx.toFixed(2)+'，最偏 '+ps['2'].max_dev+'%</span></div>'
  +'<div class="li"><span>上一期还留多少信息</span><span class="m">'+mi.toFixed(3)+' bit（噪声底 '+P.mi_noise+'）</span></div>'
@@ -635,7 +637,7 @@ function renderFullhist(){
   +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24;color:#e8574a">'+r.net_direct+'</td>'
   +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24">'+r.g6+' 次 <span style="color:#78839a">'+r.g6_hit+'%</span></td>'
   +'<td style="text-align:right;padding:6px 4px;border-bottom:1px solid #161b24;color:#e8574a">'+r.net_g6+'</td></tr>';}).join('');
- return '<div class="card"><div class="row"><h2>全量历史回放</h2><span class="hint">从第一天买到现在</span></div>'
+ return '<div class="card sec"><div class="row"><h2>全量历史回放</h2><span class="hint">从第一天买到现在</span></div>'
  +'<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>'
  +'<th style="text-align:left;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">彩种</th>'
  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">期数</th>'
@@ -668,7 +670,7 @@ function renderShadow(){
  var S2=EXTRA.shadow; if(!S2) return '';
  var r=S2[G]; if(!r) return '';
  if(!r.rows||!r.rows.length){
-  return '<div class="card"><div class="row"><h2>影子账本</h2><span class="hint">从今天起记</span></div>'
+  return '<div class="card sec"><div class="row"><h2>影子账本</h2><span class="hint">从今天起记</span></div>'
    +'<div class="sub">没买的日子也把“不设闸门的号”存下来，开奖后算一次：如果照旧买，会不会更亏。今天起开始记，攒几期再看数。</div></div>';
  }
  var rows=r.rows.map(function(x){
@@ -696,7 +698,7 @@ function renderAudit(){
    +'<td style="padding:6px 4px;border-bottom:1px solid #161b24;text-align:right;color:#e8e2d3">'+r.result+'</td>'
    +'<td style="padding:6px 4px;border-bottom:1px solid #161b24;text-align:right">'+hit+'</td>'
    +'<td style="padding:6px 4px;border-bottom:1px solid #161b24;text-align:right;color:'+(r.net>0?'#3fbf83':'#78839a')+'">'+(r.net>0?'+':'')+r.net+'</td></tr>';}).join('');
- return '<div class="card"><div class="row"><h2>账本 · 真实锁号</h2><span class="hint">锁号 vs 开奖 · 逐期结算</span></div>'
+ return '<div class="card sec"><div class="row"><h2>账本 · 真实锁号</h2><span class="hint">锁号 vs 开奖 · 逐期结算</span></div>'
  +'<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>'
  +'<th style="text-align:left;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">期</th>'
  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">19:00 锁 · 时间</th>'
@@ -729,7 +731,7 @@ function renderDiscipline(){
 function renderVerify(g){
  var V=(EXTRA.verify||{})[g]; if(!V||!V.items||!V.items.length) return '';
  var it=V.items;
- return '<div class="card"><div class="row"><h2>特征证伪 · 样本外</h2><span class="hint">'+it[0].n+' 期 / 95% 区间</span></div>'
+ return '<div class="card sec"><div class="row"><h2>特征证伪 · 样本外</h2><span class="hint">'+it[0].n+' 期 / 95% 区间</span></div>'
  +it.map(function(x){
    var cls=x.v==='有效 ↑'?'ok':(x.v==='反向有效 ↓'?'bad':'');
    return '<div class="kv"><span class="k">'+x.d+'</span><span class="v '+cls+'">'+x.hit+'% <span style="color:#78839a;font-size:10.5px">基准 '+x.base+'% · lift '+x.lift+'</span></span></div>'
@@ -744,7 +746,7 @@ function renderBook(d){
  var pts=b.rows.map(function(r,i){var x=i/(b.rows.length-1)*W, y=(0-r.cum)/(0-lo)*H;
    return x.toFixed(1)+','+y.toFixed(1)}).join(' ');
  var n=b.n, baseD=(n*2/1000), baseG=(n*12/1000);
- return '<div class="card"><div class="row"><h2>模拟账本 · 若照模型买</h2><span class="hint">假设线 · 近 '+n+' 期 2 注直选</span></div>'
+ return '<div class="card sec"><div class="row"><h2>模拟账本 · 若照模型买</h2><span class="hint">假设线 · 近 '+n+' 期 2 注直选</span></div>'
  +'<div class="stat"><div class="b"><div class="k">投入</div><div class="v">'+b.invest.toFixed(0)+'</div></div>'
  +'<div class="b"><div class="k">中奖</div><div class="v '+(b['return']>0?'ok':'')+'">'+b['return'].toFixed(0)+'</div></div>'
  +'<div class="b"><div class="k">盈亏</div><div class="v '+(b.profit>=0?'ok':'bad')+'">'+money(b.profit)+'</div></div></div>'
@@ -966,16 +968,19 @@ function render(){
  else if(VIEW==='wallet') main.innerHTML=renderWallet();
  else if(VIEW==='arena') main.innerHTML=renderSwitch()+renderArena();
  else main.innerHTML=renderSettings();
+ main.className=(ST.ui&&ST.ui.compact===false)?'':'compact';
  renderNav(); bindSwitch(); tick();
 }
+function toggleCompact(){ST.ui=ST.ui||{};ST.ui.compact=!ST.ui.compact;saveState();render();}
 function renderSwitch(){
  if(VIEW!=='board'&&VIEW!=='arena')return '';
  var g=[['3d','福彩3D'],['p3','排列三']];
- return '<div class="switch" id="sw">'+g.map(function(x){return '<button data-g="'+x[0]+'" class="'+(G==x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
+ return '<div class="switch" id="sw">'+g.map(function(x){return '<button data-g="'+x[0]+'" class="'+(G==x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')
+  +'<button class="compactbtn" onclick="toggleCompact()">'+(ST.ui&&ST.ui.compact===false?'只看核心':'展开全部')+'</button></div>';
 }
 function bindSwitch(){
  var sw=document.getElementById('sw'); if(!sw)return;
- Array.prototype.forEach.call(sw.querySelectorAll('button'),function(b){b.onclick=function(){G=b.dataset.g;render();}});
+ Array.prototype.forEach.call(sw.querySelectorAll('button[data-g]'),function(b){b.onclick=function(){G=b.dataset.g;render();}});
 }
 function go(v){VIEW=v;render();window.scrollTo(0,0);}
 function rulesBrief(){
@@ -998,7 +1003,7 @@ function simPick(g){var u=ST.ui=ST.ui||{};u.sim=u.sim||{};
  if(!u.sim[g]||u.sim[g].d!==k||u.sim[g].n!==n){u.sim[g]={d:k,n:n};saveState()}
  return u.sim[g]}
 function renderLookup(){
- return '<div class="card"><div class="row"><h2>开奖速查</h2><span class="hint">最近 400 期</span></div>'
+ return '<div class="card sec"><div class="row"><h2>开奖速查</h2><span class="hint">最近 400 期</span></div>'
  +'<div style="display:flex;gap:8px;align-items:center">'
  +'<input id="lk" placeholder="输入期号，如 2026332" style="flex:1;background:#11151d;border:1px solid #232a36;color:#e8e2d3;border-radius:8px;padding:9px 10px;font-size:13px">'
  +'<button onclick="doLookup()" style="background:#20242e;border:1px solid #3a4252;color:#e8b44a;border-radius:8px;padding:9px 14px;font-size:13px">查</button></div>'
@@ -1026,7 +1031,7 @@ function doLookup(){
 }
 function renderSim(g){
  var D=SIM[g]||SIM['3d'], p=simPick(g), s=('00'+p.n).slice(-3);
- return '<div class="card"><div class="row"><h2>试机号</h2><span class="hint">'+D.name+' · 官方已辟谣</span></div>'
+ return '<div class="card sec"><div class="row"><h2>试机号</h2><span class="hint">'+D.name+' · 官方已辟谣</span></div>'
   +'<div class="note" style="border-left-color:#e8574a">'+D.src+'明确答复：'+D.why+'</div>'
   +'<div class="kv"><span class="k">'+D.name+' 4000 期回测</span><span class="v">'+D.hit+'</span></div>'
   +'<div class="kv"><span class="k">重合数分布 0/1/2/3</span><span class="v">'+D.dr+'</span></div>'
@@ -1068,7 +1073,7 @@ function renderNav(){
 function tick(){
  // 倒计时到停售
  var cd=document.getElementById('cd');
- if(cd&&S){var d=S[G], c=(G==='3d'?close3d():d.next.close), p=c.split(':'), tgt=hm(+p[0],+p[1]);
+ if(cd&&S&&S[G]){var d=S[G], c=(G==='3d'?close3d():d.next.close), p=c.split(':'), tgt=hm(+p[0],+p[1]);
   if(nowBJ()>=tgt) tgt.setDate(tgt.getDate()+1);
   cd.textContent='距停售 '+fmtCD(tgt-nowBJ());}
  // 时间轴节点倒计时
