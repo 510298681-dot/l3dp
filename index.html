@@ -398,7 +398,7 @@ function renderDiscipline(){
 function renderLedgerReal(g){
  var L=(EXTRA.ledger||{})[g]; if(!L||!L.n) return '';
  var rows=L.rows.filter(function(r){return r.win!=null}).slice(0,6);
- return '<div class="card"><div class="row"><h2>锁号真账本</h2><span class="hint">每期 '+L.pickn+' 注直选 + 2 组组选</span></div>'
+ return '<div class="card"><div class="row"><h2>锁号真账本</h2><span class="hint">每期 2 注直选 + 2 组组选 · 8 元</span></div>'
  +'<div class="stat"><div class="b"><div class="k">期数</div><div class="v">'+L.n+'</div></div>'
  +'<div class="b"><div class="k">投入</div><div class="v">'+L.cost.toFixed(0)+'</div></div>'
  +'<div class="b"><div class="k">回收</div><div class="v '+(L.back>0?'ok':'')+'">'+L.back.toFixed(0)+'</div></div>'
