@@ -722,6 +722,37 @@ function addPick(num,form){
 }
 function delTicket(id){ST.tickets=ST.tickets.filter(function(t){return t.id!==id});saveState();render();}
 /* ---------- 视图：擂台 ---------- */
+function _rng(seed){var x=seed||12345;return function(){x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296;};}
+function simRun(m,runN,p,pay){
+ var r=_rng(20261213),tot=0,winN=0,best=-1e9,worst=1e9,bestRun=0;
+ for(var i=0;i<runN;i++){
+  var net=0; for(var j=0;j<m;j++){ if(r()<p) net+=pay; net-=2; }
+  tot+=net; if(net>0)winN++; if(net>best){best=net;bestRun=i;} if(net<worst)worst=net;
+ }
+ return {avg:Math.round(tot/runN),pos:Math.round(winN*1000/runN)/10,best:best,worst:worst,runN:runN,m:m};
+}
+function renderDuel(){
+ var a=simRun(100,2000,0.001,1040), b=simRun(500,800,0.001,1040);
+ var c=simRun(100,2000,0.006,173), d=simRun(500,800,0.006,173);
+ function row(t,x,y,pay){return '<tr><td style="padding:7px 4px;border-bottom:1px solid #161b24"><b>'+t+'</b><div style="color:#78839a;font-size:11px">单注 '+pay+' 元奖</div></td>'
+  +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24;color:'+(x.avg>=0?'#57d38c':'#e8574a')+'">'+x.avg+'</td>'
+  +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24">'+x.pos+'%</td>'
+  +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24;color:#e8b44a">'+x.best+'</td>'
+  +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24;color:'+(y.avg>=0?'#57d38c':'#e8574a')+'">'+y.avg+'</td>'
+  +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24">'+y.pos+'%</td></tr>';}
+ return '<div class="card"><div class="row"><h2>陪练台 · 自己跑一遍</h2><span class="hint">2000 次 × 100 期 / 800 次 × 500 期</span></div>'
+  +'<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>'
+  +'<th style="text-align:left;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">买法</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">100期净</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">盈利占比</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">运气最好</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">500期净</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">盈利占比</th></tr></thead><tbody>'
+  +row('直选',a,b,1040)+row('组选6',c,d,173)+'</tbody></table>'
+  +'<div class="sub">模拟在本机跑，随机数种子固定（20261213），数字可复现。看两行就够：100 期里约一成人赚得到，'
+  +'拉到 500 期，“赚过”的人可能变多（中一次就为正），但平均值仍是直选 '+b.avg+' 元、组六 '+d.avg+' 元。'
+  +'手里那点正数，来自极少数人的运气最好（'+a.best+' / '+b.best+'），不是买法的功劳。</div></div>';
+}
 function renderArena(){
  var d=S[G], s=d.strategies, n=s.blend.n;
  var names={blend:'结构融合（本机主模型）',hot:'纯热号（只追近期频率）',gap:'纯遗漏（赌冷号回补）',random:'随机基线（理论值）'};
@@ -740,7 +771,7 @@ function renderArena(){
  +'<div class="mini">'+tests.map(function(t){return '<span>'+t[0]+' p='+t[1].toFixed(3)+'</span>'}).join('')+'</div>'
  +'<div class="note">六项 p 值全部 > 0.05，'+(all?'<b>无法拒绝“服从均匀分布”</b>':'存在偏离')+'。对数损失 '+d.backtest.logloss.toFixed(3)+' vs 随机 2.303。'
  +'结论：这台机器给的是“把 1000 注压到 2 注”的结构筛选，不是中奖率提升。</div></div>'
- +'<div class="card"><div class="row"><h2>近期战绩</h2><span class="hint">最近 10 期</span></div>'
+ +renderDuel()+'<div class="card"><div class="row"><h2>近期战绩</h2><span class="hint">最近 10 期</span></div>'
  +'<div class="list">'+d.history.slice(-10).reverse().map(function(r){
    return '<div class="li"><span>'+r.issue+' · '+r.date.slice(5)+'</span><span class="m">'+r.num+'</span></div>'}).join('')+'</div></div>';
 }
