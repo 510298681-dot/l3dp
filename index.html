@@ -402,20 +402,6 @@ function renderDiscipline(){
  +'<div class="note" style="border-left-color:'+(D.state==='正常'?'#3fbf83':'#e8b44a')+'">'+D.tip+'</div>'
  +'<div class="sub">闸门规则：连亏 3 期不加注、5 期砍到 1 组组选、预算用尽当月停手。连亏后改号没有依据——证伪实验里 lift 全是 1.0。</div></div>';
 }
-function renderLedgerReal(g){
- var L=(EXTRA.ledger||{})[g]; if(!L||!L.n) return '';
- var rows=L.rows.filter(function(r){return r.win!=null}).slice(0,6);
- return '<div class="card"><div class="row"><h2>锁号真账本</h2><span class="hint">每期 2 注直选 + 2 组组选 · 8 元</span></div>'
- +'<div class="stat"><div class="b"><div class="k">期数</div><div class="v">'+L.n+'</div></div>'
- +'<div class="b"><div class="k">投入</div><div class="v">'+L.cost.toFixed(0)+'</div></div>'
- +'<div class="b"><div class="k">回收</div><div class="v '+(L.back>0?'ok':'')+'">'+L.back.toFixed(0)+'</div></div>'
- +'<div class="b"><div class="k">盈亏</div><div class="v '+(L.profit>=0?'ok':'bad')+'">'+money(L.profit)+'</div></div></div>'
- +'<div class="mini"><span>返奖率 '+L.roi+'%</span><span>命中 '+L.hit_any+' / '+L.n+' 期</span></div>'
- +'<div class="list">'+rows.map(function(r){
-   return '<div class="li"><span>'+r.issue+' '+r.date.slice(5)+' · '+r.nums.join('/')+'</span>'
-    +'<span class="m">'+(r.actual||'')+'<span class="'+(r.win?'ok':'bad')+'" style="margin-left:6px">'+(r.win?'中'+r.win:'未中')+'</span></span></div>'}).join('')+'</div>'
- +'<div class="note" style="border-left-color:#7d879b;color:#8a94a8">只认 19:00 事前存档的号，事后重算的不入账。现在只有 '+L.n+' 期，任何结论都太早——但这条线会一直往下记。</div></div>';
-}
 function renderVerify(g){
  var V=(EXTRA.verify||{})[g]; if(!V||!V.items||!V.items.length) return '';
  var it=V.items;
