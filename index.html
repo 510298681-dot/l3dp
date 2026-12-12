@@ -295,6 +295,47 @@ function renderAction(){
   +'<div style="font-size:10.5px;color:#78839a">'+(D.buy_today?'计划日':'非计划日')+'</div></div>'
   +'<div style="font-size:11.5px;color:#a9b4c6;margin-top:4px">'+sub+'</div></div>';
 }
+function fnv1a(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*0x01000193)>>>0;}return h>>>0;}
+function ritual(game,issue){
+ var salt='l3dp-2026-fixed', base=game+'|'+issue+'|'+salt;
+ var d=[]; for(var k=0;k<3;k++) d.push(String(fnv1a(base+'#pos'+k)%10));
+ var digits=[]; for(var k2=0;k2<8;k2++){var x=String(fnv1a(base+'#grp'+k2)%10); if(digits.indexOf(x)<0)digits.push(x); if(digits.length===3)break;}
+ while(digits.length<3) digits.push(String(digits.length));
+ return {direct:d.join(''),group:digits.slice().sort().join('')};
+}
+function renderRitual(){
+ var g=S[G], iss=g.next.issue, r=ritual(G,iss);
+ return '<div class="card"><div class="row"><h2>派号器 · 可验算</h2><span class="hint">'+g.meta.name+' '+iss+'</span></div>'
+  +'<div class="stat"><div class="b"><div class="k">直选</div><div class="v">'+r.direct+'</div></div>'
+  +'<div class="b"><div class="k">组选</div><div class="v">'+r.group+'</div></div>'
+  +'<div class="b"><div class="k">成本</div><div class="v">4 元</div></div></div>'
+  +'<div class="sub">号码由「彩种 + 期号 + 固定盐 l3dp-2026-fixed」做 FNV-1a 哈希派生，不读历史、不读走势、不掺人手。'
+  +'同一期谁算都是这两个号，事后也改不了——这正好证明它是随机的，不是“选”的。<br>'
+  +'算法在页面源码里可逐行核对：h=2166136261，每字节 h=(h^c)*16777619，再对 10 取余。</div>'
+  +'<div class="note" style="border-left-color:#78839a">期望回收仍是 2 元 ×52% ≈ 1.04 元。派号器不提高中奖率，只把“我有没有临时手改”这件事堵死。</div></div>';
+}
+function renderPaths(){
+ var T=EXTRA.tiers; if(!T||!T.rhythm) return '';
+ var R={}; T.rhythm.forEach(function(x){R[x.mode]=x;});
+ var rows=[['守号型','每期同一注直选，不改不追',R.direct],
+           ['派号型','每期用派号器，手不许动',R.direct],
+           ['覆盖型','每期 1 注组选6，覆盖 6 种排列',R.g6]].map(function(x){
+  var r=x[2], per=Math.round(r.cost/r.issues*100)/100;
+  return '<tr><td style="padding:7px 4px;border-bottom:1px solid #161b24"><b>'+x[0]+'</b><div style="color:#78839a;font-size:11px">'+x[1]+'</div></td>'
+   +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24">'+per+' 元/期</td>'
+   +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24">'+r.issues+' 期</td>'
+   +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24;color:#e8b44a">约 '+(r.issues/365).toFixed(2)+' 年</td>'
+   +'<td style="text-align:right;padding:7px 4px;border-bottom:1px solid #161b24;color:#e8574a">'+r.net+'</td></tr>';}).join('');
+ return '<div class="card"><div class="row"><h2>三种买法，一个期望</h2><span class="hint">重排不重价</span></div>'
+  +'<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>'
+  +'<th style="text-align:left;color:#8792a6;font-weight:500;padding:5px 4px">买法</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px">每期</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px">平均几期一中</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px">熬多久</th>'
+  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px">一中时净</th></tr></thead><tbody>'+rows+'</tbody></table>'
+  +'<div class="sub">覆盖率乘以奖金恒等于约 52%，所以三种买法的差别只在“等多久”和“中多少”，不在“赚不赚”。'
+  +'想更常中就往覆盖型走，代价是每期花得更多、单次回得更少；这不是运气问题，是数学结构。</div></div>';
+}
 function renderClock(){
  var now=new Date(); var hm=now.getHours()*60+now.getMinutes();
  var G2=[["福彩3D",20*60+30,21*60+15,18*60+52,19*60+2,20*60+15],
@@ -353,7 +394,7 @@ function renderBoard(){
   +'<span>组选2组 '+d.backtest['组选@2']+'/'+d.backtest.n+'（随机 '+(d.backtest.n*12/1000).toFixed(1)+'）</span>'
   +'<span>独胆 '+((d.backtest['独胆1']/(d.backtest.n*3))*100).toFixed(1)+'%</span>'
   +'<span>对数损失 '+d.backtest.logloss.toFixed(3)+' vs 2.303</span></div></div>'
-  +renderAction()+renderClock()+VD+renderTiers()+renderFullhist()+renderEntropy()+renderAudit()+renderShadow()+renderLockGuard()+renderDiscipline()+renderBook(d)
+  +renderAction()+renderClock()+renderRitual()+renderPaths()+VD+renderTiers()+renderFullhist()+renderEntropy()+renderAudit()+renderShadow()+renderLockGuard()+renderDiscipline()+renderBook(d)
   +'<div class="card"><div class="row"><h2>大数据体检</h2><span class="hint">样本 '+d.meta.count+' 期</span></div>'
   +'<div class="mini"><span>近30期热号 '+hot+'</span><span>冷号 '+cold+'</span><span>重号率 '+(st.repeat_rate*100).toFixed(0)+'%</span></div></div>'
   +renderVerify(G)+renderLookup()+renderSim(G);
