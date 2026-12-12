@@ -283,7 +283,7 @@ function renderBoard(){
   +'<span>组选2组 '+d.backtest['组选@2']+'/'+d.backtest.n+'（随机 '+(d.backtest.n*12/1000).toFixed(1)+'）</span>'
   +'<span>独胆 '+((d.backtest['独胆1']/(d.backtest.n*3))*100).toFixed(1)+'%</span>'
   +'<span>对数损失 '+d.backtest.logloss.toFixed(3)+' vs 2.303</span></div></div>'
-  +renderTiers()+renderBook(d)+renderAudit()+renderDiscipline()+renderLedgerReal(G)
+  +renderTiers()+renderAudit()+renderDiscipline()+renderBook(d)
   +'<div class="card"><div class="row"><h2>大数据体检</h2><span class="hint">样本 '+d.meta.count+' 期</span></div>'
   +'<div class="mini"><span>近30期热号 '+hot+'</span><span>冷号 '+cold+'</span><span>重号率 '+(st.repeat_rate*100).toFixed(0)+'%</span></div></div>'
   +renderVerify(G)+renderSim(G);
@@ -377,7 +377,7 @@ function renderAudit(){
    +'<td style="padding:6px 4px;border-bottom:1px solid #161b24;text-align:right;color:#e8e2d3">'+r.result+'</td>'
    +'<td style="padding:6px 4px;border-bottom:1px solid #161b24;text-align:right">'+hit+'</td>'
    +'<td style="padding:6px 4px;border-bottom:1px solid #161b24;text-align:right;color:'+(r.net>0?'#3fbf83':'#78839a')+'">'+(r.net>0?'+':'')+r.net+'</td></tr>';}).join('');
- return '<div class="card"><div class="row"><h2>对账单 · 锁号 vs 开奖</h2><span class="hint">逐期结算</span></div>'
+ return '<div class="card"><div class="row"><h2>账本 · 真实锁号</h2><span class="hint">锁号 vs 开奖 · 逐期结算</span></div>'
  +'<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>'
  +'<th style="text-align:left;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">期</th>'
  +'<th style="text-align:right;color:#8792a6;font-weight:500;padding:5px 4px;border-bottom:1px solid #1e2430">19:00 锁</th>'
@@ -434,7 +434,7 @@ function renderBook(d){
  var pts=b.rows.map(function(r,i){var x=i/(b.rows.length-1)*W, y=(0-r.cum)/(0-lo)*H;
    return x.toFixed(1)+','+y.toFixed(1)}).join(' ');
  var n=b.n, baseD=(n*2/1000), baseG=(n*12/1000);
- return '<div class="card"><div class="row"><h2>账本 · 模型回放</h2><span class="hint">近 '+n+' 期 2 注直选</span></div>'
+ return '<div class="card"><div class="row"><h2>模拟账本 · 若照模型买</h2><span class="hint">假设线 · 近 '+n+' 期 2 注直选</span></div>'
  +'<div class="stat"><div class="b"><div class="k">投入</div><div class="v">'+b.invest.toFixed(0)+'</div></div>'
  +'<div class="b"><div class="k">中奖</div><div class="v '+(b['return']>0?'ok':'')+'">'+b['return'].toFixed(0)+'</div></div>'
  +'<div class="b"><div class="k">盈亏</div><div class="v '+(b.profit>=0?'ok':'bad')+'">'+money(b.profit)+'</div></div></div>'
